@@ -5,4 +5,6 @@
 | 内容 | 来源及许可证 |
 | --- | --- |
 | `backend/fonts/` 下的 Noto Sans SC 及证书字形子集 | Adobe，按 [SIL OFL 1.1](LICENSES/OFL-NotoSansSC.txt) 分发。OTF 的内嵌版权行为 © 2014–2020 Adobe。 |
-| Solidity 合约和生成的验证器 | 以各源码文件的 SPDX 声明为准。全文见 [Apache-2.0](LICENSES/Apache-2.0.txt) 和 [GPL-3.0](LICENSES/GPL-3.0.txt)。 |
+| `contracts/CarbonPassportRegistryV4.sol` | 标准部署使用的链上登记合约，采用 [Apache-2.0](LICENSES/Apache-2.0.txt)。 |
+| `contracts/AttestationSetV1Reference.sol` | 声明集合参考实现，供合约一致性测试使用，采用 [Apache-2.0](LICENSES/Apache-2.0.txt)。 |
+| `zk/artifacts/product-setup-v2/Groth16Verifier.sol` 及 `zk/artifacts/` 顶层的 Groth16 验证器源码 | setup-v2 验证器用于标准部署，顶层验证器用于开发与复核。源码的 SPDX 许可为 [GPL-3.0](LICENSES/GPL-3.0.txt)。 |
