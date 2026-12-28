@@ -3,6 +3,7 @@
 ## 基于联盟链的动力电池全生命周期可信追溯与协同治理系统
 
 [![CarbonChain CI](https://github.com/HJH-0102/CarbonChain/actions/workflows/ci.yml/badge.svg)](https://github.com/HJH-0102/CarbonChain/actions/workflows/ci.yml)
+[![自有代码许可证 MIT](https://img.shields.io/badge/Project_Code-MIT-blue.svg)](LICENSE)
 
 CarbonChain 是面向动力电池供应链的碳足迹核算与可信追溯平台，对材料供应、电池制造、物流运输、运营使用、梯次利用和回收再生等环节建立连续的业务记录、碳证据与责任关系。项目以联盟链、版本化碳证据和隐私验证支持企业协作、监管审核及公众核验。
 
