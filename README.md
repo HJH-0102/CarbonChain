@@ -1,47 +1,40 @@
-# CarbonChain 碳链
+# CarbonChain
 
-CarbonChain 是面向动力电池供应链的碳足迹核算与追溯平台。企业按生命周期阶段填报活动数据，监管人员审核记录与证书申请，公众通过碳护照编号或二维码核验证书。
+## 基于联盟链的动力电池全生命周期可信追溯与协同治理系统
+
+[![CarbonChain CI](https://github.com/HJH-0102/CarbonChain/actions/workflows/ci.yml/badge.svg)](https://github.com/HJH-0102/CarbonChain/actions/workflows/ci.yml)
+
+CarbonChain 是面向动力电池供应链的碳足迹核算与可信追溯平台，对材料供应、电池制造、物流运输、运营使用、梯次利用和回收再生等环节建立连续的业务记录、碳证据与责任关系。项目以联盟链、版本化碳证据和隐私验证支持企业协作、监管审核及公众核验。
+
+本项目为 **CCF 第五届大学生区块链技术与创新应用竞赛**参赛作品。项目背景、技术方案和测试记录见[项目简介与验证结果](docs/project-profile.md)。
 
 ## 功能
 
-- **生命周期管理**覆盖原材料、制造、物流、运营、梯次利用和回收，记录环节交接与责任变更。
-- **碳足迹核算**根据活动数据和排放因子计算分阶段排放，并保留原始数据与核算结果之间的证据关系。
-- **证据与证书**支持证据包、选择性披露、证书审核、签发和公开核验。
-- **链上存证与零知识证明**使用 Besu QBFT 记录证据锚点，并支持碳强度阈值证明。
+- **全生命周期管理**：记录电池从材料供应、制造、物流、运营到梯次利用和回收的阶段数据及责任交接。
+- **碳足迹核算**：按七个计算阶段汇总活动数据和排放因子，保留结果与业务数据的关联。
+- **版本化碳证据**：将业务对象、碳结果、来源信息和责任主体组织为可校验的证据版本。
+- **选择性披露与隐私验证**：通过 Merkle 证明核验指定证据项，通过 Groth16 零知识证明验证碳强度阈值声明。
+- **组织责任与链上可信记录**：使用组织数字签名确认责任，通过 Besu QBFT 许可链锚定关键证据状态，并支持多节点读回核验。
+- **企业、监管与公众入口**：分别支持企业业务协作、监管审核和公开碳护照验真。
 
-公开源码版提供碳足迹核算、证据与证书流程、监管管理、链上存证和零知识证明能力。地区数据以列表和统计图表展示。
+## 技术实现
 
-## 源码与运行
-
-| 目录 | 内容 |
+| 层次 | 实现 |
 | --- | --- |
-| `frontend/` | Vue 3、TypeScript、Vite 前端 |
-| `backend/`、`migrations/` | FastAPI 服务、核算模块和 PostgreSQL 迁移 |
-| `contracts/`、`zk/` | Solidity 合约、电路源码、合约部署与证明运行所需的公开制品 |
-| `protocol/`、`schemas/` | 证据和验证相关格式 |
-| `deployment/`、`compose.yaml` | 容器编排、初始化与部署脚本 |
-| `tests/`、`frontend/src/` | 后端和前端测试 |
+| 前端 | Vue 3、TypeScript、Vite |
+| 后端与数据 | FastAPI、SQLAlchemy、PostgreSQL、Alembic |
+| 联盟链与合约 | Hyperledger Besu QBFT、Solidity |
+| 选择性披露与零知识证明 | Merkle 证明、Groth16、snarkjs |
+| 部署与工程验证 | Docker Compose、GitHub Actions、pytest、Vitest |
 
-完整系统使用 Linux、Docker Compose v2、Python 3.13 和 Node.js 22。部署按顺序构建前端、生成本地运行配置、迁移数据库、部署链上合约并初始化监管账号。详见[从源码部署](docs/deployment.md)。
+目录结构、开发测试命令和完整部署步骤见[从源码部署](docs/deployment.md)。
 
-本仓库归档 CarbonChain 的公开源码和部署流程。全新部署会初始化空业务库，并生成独立的运行配置。前端构建目录、依赖缓存、业务数据库、证书归档和生产密钥均在仓库外管理。
+## 源码与验证
 
-开发环境可使用 Python 3.12 或 3.13、Node.js 22 和 PostgreSQL。运行后端测试前，将 `CARBONCHAIN_DATABASE_URL` 指向专用的空测试库。CI 会分别验证空库迁移和后端测试。
+仓库包含前后端源码、数据库迁移、协议与数据结构、合约和证明相关源码、部署脚本及自动化测试。GitHub Actions 验证数据库迁移、后端测试、前端测试与生产构建、依赖审计步骤和合约编译。
 
-```sh
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -r backend/requirements-dev.txt
-python -m pytest -q
-```
-
-```sh
-cd frontend
-npm ci
-npm test
-npm run build
-```
+竞赛测试报告记录 TE-01 至 TE-18 共 18 项验收全部通过。报告中的专项测试在 2026 年 12 月 3 日的本机隔离环境完成，测得 Groth16 证明生成 99.07 ms、公众证书验真 55.25 ms、四节点链上锚定读回 2.088 s。测试条件、测量口径和其余结果见[项目简介与验证结果](docs/project-profile.md)。
 
 ## 许可证
 
-CarbonChain 自有代码采用 [MIT](LICENSE) 许可。第三方代码、生成的验证器和素材遵循各自的许可与署名，见 [第三方许可](THIRD_PARTY_NOTICES.md)。
+CarbonChain 自有代码采用 [MIT](LICENSE) 许可。第三方代码、生成的验证器和素材遵循各自的许可与署名，见[第三方许可](THIRD_PARTY_NOTICES.md)。
