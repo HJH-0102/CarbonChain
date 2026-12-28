@@ -1,0 +1,56 @@
+{
+  "label": "TEST ONLY - NOT PRODUCTION DOMAIN",
+  "protocol": "cc-evidence-attestation-eip712-v1",
+  "domain": {
+    "name": "CarbonChain Evidence Protocol",
+    "version": "1",
+    "chainId": 31337,
+    "verifyingContract": "0x0000000000000000000000000000000000000123"
+  },
+  "raw": {
+    "manifest_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "package_id": "pkg-0001",
+    "subject_type": "battery",
+    "subject_id": "BAT-0001",
+    "operation_id": "OP-0001",
+    "operation_type": "carbon.calculation",
+    "evidence_version": 1,
+    "organization_code": "ORG-MANUFACTURER",
+    "key_id": "key-mfg-001",
+    "purpose": "evidence.assert",
+    "signed_at": 1791650000,
+    "deadline": 1791650300,
+    "nonce": "0x3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "identifier_hashes": {
+    "package_id": "0xdd24b4c6d0b18a6f758a97b0fe19db1d43a92db9e69bd4b4eed8e88c03071cfd",
+    "subject_type": "0xa3dff00f6f863c6e9712ee43c469b14000a9f63073ae34afaa647763cb18c186",
+    "subject_id": "0x95651edd20c2d6366a627147041f5ea02460e5a6e6df54dcb4ea6956d0a5cdb5",
+    "operation_id": "0x9e618f572c08aaef7b45fff93ff297988b65242425bf2bee63a4d563a713dd7f",
+    "operation_type": "0x988fb92bce505d3bdb7480638960e7c444d6c57e3d82e7c6d58928341322d4f8",
+    "organization_code": "0x7b59323619336c26b2f682cafae2501c2abac62f19674176848a9596e1cc15de",
+    "key_id": "0xfd906b3fcd6d9913287d29e8bd6178b7b9bba477a75fdfedf7c70639cfe19070",
+    "purpose": "0xb12f3b29bba36f8242c7c5b99806656e5b4c05725776a48491ae28ecc9aae2bc"
+  },
+  "message": {
+    "manifestDigest": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "packageIdHash": "0xdd24b4c6d0b18a6f758a97b0fe19db1d43a92db9e69bd4b4eed8e88c03071cfd",
+    "subjectTypeHash": "0xa3dff00f6f863c6e9712ee43c469b14000a9f63073ae34afaa647763cb18c186",
+    "subjectIdHash": "0x95651edd20c2d6366a627147041f5ea02460e5a6e6df54dcb4ea6956d0a5cdb5",
+    "operationIdHash": "0x9e618f572c08aaef7b45fff93ff297988b65242425bf2bee63a4d563a713dd7f",
+    "operationTypeHash": "0x988fb92bce505d3bdb7480638960e7c444d6c57e3d82e7c6d58928341322d4f8",
+    "evidenceVersion": 1,
+    "organizationIdHash": "0x7b59323619336c26b2f682cafae2501c2abac62f19674176848a9596e1cc15de",
+    "keyIdHash": "0xfd906b3fcd6d9913287d29e8bd6178b7b9bba477a75fdfedf7c70639cfe19070",
+    "purposeHash": "0xb12f3b29bba36f8242c7c5b99806656e5b4c05725776a48491ae28ecc9aae2bc",
+    "signedAt": 1791650000,
+    "deadline": 1791650300,
+    "nonce": "0x3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "domain_separator": "0x38eac1f586cf2f1cee159e1915dd171dfb73c203f00c35188faeef33927451e8",
+  "struct_hash": "0xdb4d7e88e267a3cee5ee32233e91bc9dd0847e55d611377c1595a19f14074bc3",
+  "typed_data_digest": "0xd43f975227a1d7e91f1b2dcae8eacd622916e0243fd804e7b97b3ee9547f3032",
+  "signature": "0xa85d2eadec46c4d9bab4ac882072eaab21b6a81b8380d61fdef70e306a689f572d24ade3cee920908891a4044b6a293f9f9d053a239645529dc0a9ec0f8bf9be1b",
+  "recovered_address": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+  "public_key": "0x044f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aa385b6b1b8ead809ca67454d9683fcf2ba03456d6fe2c4abe2b07f0fbdbb2f1c1"
+}

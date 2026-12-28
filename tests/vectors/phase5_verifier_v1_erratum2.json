@@ -1,0 +1,254 @@
+{
+  "vectorVersion": "1",
+  "frozenEvidenceVector": "Phase5 Erratum #2 derived conformance sample; Phase1 vector unchanged",
+  "frozenLeafVector": "protocol/test-vectors/evidence-v1.json#/vectors/leaves",
+  "conformanceManifest": {
+    "protocol": "cc-evidence-manifest",
+    "version": "1",
+    "package_id": "PKG-VECTOR-0001",
+    "subject": {
+      "type": "battery",
+      "id": "BAT-0001"
+    },
+    "operation": {
+      "id": "OP-CARBON-0001",
+      "type": "carbon.calculation"
+    },
+    "evidence": {
+      "series_id": "SERIES-0001",
+      "version": 1,
+      "previous_manifest_digest": null
+    },
+    "schema": {
+      "id": "cc-carbon-evidence",
+      "version": "2",
+      "digest": "sha256:4c37700045a7e03fb6f14a5cb158b763f4e6d6cbf68dcff53f924c87a9f22aef"
+    },
+    "canonicalization": {
+      "scheme": "cc-evidence-c14n-v1"
+    },
+    "merkle": {
+      "scheme": "cc-merkle-rfc6962-v1",
+      "hash_algorithm": "sha-256",
+      "root": "sha256:d3a94595102afe7cd54d9a1fb02f04ed8556cc9b5d64815912fd607d592946a5",
+      "leaf_count": 3
+    },
+    "prepared_at": "2026-10-11T03:25:17.420Z"
+  },
+  "conformanceLeaves": [
+    {
+      "protocol": "cc-evidence-leaf",
+      "version": "1",
+      "path": "/activity/electricity/manufacturing",
+      "item": {
+        "value_type": "decimal",
+        "value": "2200.0",
+        "unit": "kWh",
+        "provenance": {
+          "source_type": "manual",
+          "source_id": "MES-001",
+          "producer_organization_id": "ORG-MANUFACTURER",
+          "captured_at": "2026-10-11T11:20:00.420+08:00"
+        }
+      },
+      "salt": "CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws"
+    },
+    {
+      "protocol": "cc-evidence-leaf",
+      "version": "1",
+      "path": "/results/carbon-intensity",
+      "item": {
+        "value_type": "decimal",
+        "value": "0.42",
+        "unit": "kgCO2e/kWh",
+        "provenance": {
+          "source_type": "manual",
+          "source_id": "MES-001",
+          "producer_organization_id": "ORG-MANUFACTURER",
+          "captured_at": "2026-10-11T11:20:00.420+08:00"
+        }
+      },
+      "salt": "DAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw"
+    },
+    {
+      "protocol": "cc-evidence-leaf",
+      "version": "1",
+      "path": "/profile/digest",
+      "item": {
+        "value_type": "string",
+        "value": "sha256:fdca985c516d1693215821668156aa3364c17ae8fd912453245960374454954d",
+        "provenance": {
+          "source_type": "protocol",
+          "source_id": "cc-carbon-profile-v1",
+          "producer_organization_id": "ORG-MANUFACTURER",
+          "captured_at": "2026-10-11T03:25:17.420Z"
+        }
+      },
+      "salt": "/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  ],
+  "trustProfile": {
+    "protocol": "CarbonChain:VerifierTrustProfile:v1",
+    "eip712Domain": {
+      "name": "CarbonChain Evidence Protocol",
+      "version": "1",
+      "chainId": 20261012,
+      "verifyingContract": "0x83421baDcCBb17C20c9A115151C3dda7D153B03d"
+    },
+    "chain": {
+      "chainId": 20261012,
+      "genesisHash": "0x5efe9f3a0fd57075cad149b800dc7e86ea8915d8cb5ea7b78e1e31cfe3b49bc8",
+      "contractAddress": "0x83421baDcCBb17C20c9A115151C3dda7D153B03d",
+      "runtimeKeccak": "0x2fa8f64a7dd639886d621d841b92abcd43ee477e19c5e1d5c7e9d99245137788",
+      "validators": [
+        "0x476c778ba9a343a21186653b3018fb4d0203c2ad",
+        "0xa876b85ba7f38bff12a824b4c8578c124aec63fd",
+        "0xb046a34eb5a961be28faa149f8e5dcd41d97e97b",
+        "0xf22a5ff69076538aa15cdb39ee4e6f438c8603e3"
+      ]
+    },
+    "organizations": [
+      {
+        "organizationCode": "ORG-MANUFACTURER",
+        "organizationIdHash": "0x7b59323619336c26b2f682cafae2501c2abac62f19674176848a9596e1cc15de",
+        "organizationType": "manufacturer"
+      },
+      {
+        "organizationCode": "ORG-OPERATOR",
+        "organizationIdHash": "0x3baa920fd6324f6c22b8ec9d15be4bd3b9d908e150f5b1470512185bc316c080",
+        "organizationType": "operator"
+      },
+      {
+        "organizationCode": "ORG-RECYCLER",
+        "organizationIdHash": "0x65df633f56192cfd49d7b7bcb68c7517ed00a8d262b55015ae05fafef5f42395",
+        "organizationType": "recycler"
+      },
+      {
+        "organizationCode": "ORG-REGULATOR",
+        "organizationIdHash": "0x4829076de9e8f50dccac1c55fe275d4c9bba7a7f383c2f603eebf1ded4122c89",
+        "organizationType": "regulator"
+      }
+    ],
+    "signingKeys": [
+      {
+        "keyId": "key-mfg-001",
+        "organizationCode": "ORG-MANUFACTURER",
+        "role": "business",
+        "address": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "publicKey": "0x044f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aa385b6b1b8ead809ca67454d9683fcf2ba03456d6fe2c4abe2b07f0fbdbb2f1c1",
+        "status": "ACTIVE",
+        "validFrom": "2026-01-01T00:00:00Z",
+        "validUntil": null,
+        "activatedAt": "2026-01-01T00:00:00Z",
+        "revokedAt": null,
+        "revocationEffectiveAt": null
+      }
+    ],
+    "acceptedSchemas": [
+      {
+        "schemaId": "cc-carbon-evidence",
+        "schemaVersion": "2",
+        "digest": "sha256:4c37700045a7e03fb6f14a5cb158b763f4e6d6cbf68dcff53f924c87a9f22aef"
+      },
+      {
+        "schemaId": "cc-lifecycle-evidence",
+        "schemaVersion": "2",
+        "digest": "sha256:1bbce4ac0c5349bed58ebfe08c76b373d4c5eaeb9e806369939c82b5c7c4e917"
+      },
+      {
+        "schemaId": "cc-certificate-evidence",
+        "schemaVersion": "2",
+        "digest": "sha256:887f89a19997d9d4ac8b249d3986f68dcf97424b509f34f70e9d3af2e366da69"
+      }
+    ],
+    "acceptedProfiles": [
+      {
+        "profileId": "cc-carbon-profile",
+        "profileVersion": "1",
+        "digest": "sha256:fdca985c516d1693215821668156aa3364c17ae8fd912453245960374454954d"
+      },
+      {
+        "profileId": "cc-lifecycle-profile",
+        "profileVersion": "1",
+        "digest": "sha256:ef93e1d2d989055e7a95a9cdaf86de6a194c1388b48fdd14f1aa106008247ba6"
+      },
+      {
+        "profileId": "cc-certificate-profile",
+        "profileVersion": "1",
+        "digest": "sha256:6a0579e67759edff2a51e4866f7a96cba13462ea48ac49b3b29b064fdf4b4975"
+      }
+    ],
+    "trustProfileDigest": "sha256:ab176331326c2cf0053338b52401d248d5174339712372fff5f88e5bbbeba320"
+  },
+  "attestation": {
+    "organizationCode": "ORG-MANUFACTURER",
+    "keyId": "key-mfg-001",
+    "role": "business",
+    "purpose": "evidence.assert",
+    "address": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+    "publicKey": "0x044f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aa385b6b1b8ead809ca67454d9683fcf2ba03456d6fe2c4abe2b07f0fbdbb2f1c1",
+    "status": "ACTIVE",
+    "validFrom": "2026-01-01T00:00:00Z",
+    "validUntil": null,
+    "signedAt": 1791650000,
+    "deadline": 1791650300,
+    "nonce": "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "assertionDigest": "0x2b8f1954cb8a1995f78110f4f452b16eb008baff382ffdd1be4d9cc651f34169",
+    "signature": "0xd352408e580660c0be7ee7be282124346831958040e611e569cc2b0d47db03ee0d55e1eaab6db53ecb2bd7b633d7b80888f3fba8e83edec8b121cf1006ce03eb1b"
+  },
+  "expected": {
+    "manifestDigest": "sha256:6d24be863092d0a7c473d589f1516eb654815296b4639924c43e73fe043508e2",
+    "packageIdHash": "0x5198a5a6ac36d03f179c11598de596575b491aa9f8bab7ee144bc2b8bd92c1af",
+    "attestationSetDigest": "0x1db8ca801f82738bff32c5119b1f469fb2d532ef1ebf9bc48e7dde4b09f351a8",
+    "fullContentDigest": "sha256:1baca694ac5d320cb8e8e48d98d381c46d7373a01f0c5ac2d3e4383dd8054c2d",
+    "selectiveContentDigest": "sha256:cd990c0fd3fde78a32a72494fcc37f30be17a4bcde85ec9b25a6e4e052a7d715"
+  },
+  "mutations": {
+    "manifestDigestMismatch": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "disclosedValueMutation": "2201",
+    "saltMutation": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "wrongTrustProfileDigest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "wrongDomainChainId": 20261011,
+    "wrongPurpose": "certificate.issue",
+    "wrongKeyAddress": "0x9999999999999999999999999999999999999999",
+    "historicalInvalidSignedAt": 1577836800,
+    "incompleteClosure": [],
+    "expectedOutcomes": {
+      "manifestDigestMismatch": "MANIFEST_DIGEST_MISMATCH",
+      "disclosedValueMutation": "MERKLE_PROOF_INVALID",
+      "saltMutation": "MERKLE_PROOF_INVALID",
+      "signatureMutation": "SIGNATURE_INVALID",
+      "wrongKey": "SIGNER_KEY_UNKNOWN",
+      "historicalInvalidSignedAt": "SIGNER_KEY_NOT_VALID_AT_SIGNED_AT",
+      "wrongPurpose": "PURPOSE_ROLE_VIOLATION",
+      "incompleteClosure": "CLOSURE_POLICY_INCOMPLETE",
+      "wrongTrustProfileDigest": "TRUST_PROFILE_MISMATCH",
+      "wrongDomainChainId": "CHAIN_DOMAIN_MISMATCH",
+      "attestationSignatureMutation": "ATTESTATION_SET_MISMATCH"
+    }
+  },
+  "attestationSetVector": {
+    "packageHash": "0x7467f6506fb13dbe8c0367f62b0f2dcee0f06132dd1ae1afb1f8988138f3b8ec",
+    "manifestDigest": "0x08676d51e2341f89451c62e93805f93a897aa96d99e4c2209bde9c8390225aff",
+    "evidenceVersion": 7,
+    "A": "0xd43f975227a1d7e91f1b2dcae8eacd622916e0243fd804e7b97b3ee9547f3032",
+    "B": "0x9bc5de3217570fa277ec5ddc4b375a91a3ad0afdbb62eef6ff423858e4a65eca",
+    "signatureA": "0xf5f9afac5d94b9c7844a1cee603641994f4688b4ba06eb7542a9a558d1e7864d51d7d5ed2b77f7111ddf6265457d07fd8c9b0b862b381d8c0323429d0f214c411c",
+    "signatureB": "0x3661054362c27a96d38b9cef157af27d24ea9d2e4508491d6d7dd3ac547426a50309952decf3f7cc21b66348ac9525c16125afbb8e36a594c97adf7013e8f0d41b"
+  },
+  "policyVectors": {
+    "certificateIssueRegulator": {
+      "organizationType": "regulator",
+      "keyRole": "certificate_issuer",
+      "purpose": "certificate.issue",
+      "expected": "ALLOWED"
+    },
+    "certificateIssueManufacturer": {
+      "organizationType": "manufacturer",
+      "keyRole": "certificate_issuer",
+      "purpose": "certificate.issue",
+      "expected": "PURPOSE_ROLE_VIOLATION"
+    }
+  },
+  "historicalVector": "tests/vectors/phase5_verifier_v1.json"
+}

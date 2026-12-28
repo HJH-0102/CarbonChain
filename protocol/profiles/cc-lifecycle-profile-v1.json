@@ -1,0 +1,14 @@
+{
+  "profile_id":"cc-lifecycle-profile",
+  "profile_version":"1",
+  "schema_id":"cc-lifecycle-evidence",
+  "schema_version":"2",
+  "domain":"lifecycle",
+  "required_paths":["/profile/id","/profile/version","/profile/digest","/subject/battery_id","/lifecycle/stage","/lifecycle/previous-state","/lifecycle/next-state","/lifecycle/occurred-at","/responsibility/organization-id"],
+  "fixed_groups":["subject","lifecycle","responsibility","batch","site","reference","attachments"],
+  "responsibility_transfer":{"required_paths":["/responsibility/from-organization-id","/responsibility/to-organization-id"],"owner_change":false},
+  "allowed_fixed_paths":["/responsibility/from-organization-id","/responsibility/to-organization-id","/reference/business"],
+  "dynamic_collections":{"attachments":{"namespace":"/attachments","identifier":"attachment_id","required_fields":["sha256"],"fields":{"sha256":{"value_type":"string"}}}},
+  "timestamp_paths":["/lifecycle/occurred-at"],
+  "allowed_dynamic_prefixes":["/attachments","/reference"]
+}

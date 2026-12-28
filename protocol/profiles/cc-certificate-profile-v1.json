@@ -1,0 +1,17 @@
+{
+  "profile_id":"cc-certificate-profile",
+  "profile_version":"1",
+  "schema_id":"cc-certificate-evidence",
+  "schema_version":"2",
+  "domain":"certificate",
+  "required_paths":["/profile/id","/profile/version","/profile/digest","/certificate/id","/certificate/serial","/certificate/revision","/certificate/status","/certificate/grade","/subject/passport-id","/issuer/organization-id","/document/pdf-sha256","/document/template-digest","/evidence/carbon-manifest-digest","/claims/carbon-intensity","/claims/methodology-id","/claims/methodology-version","/claims/conformity-status"],
+  "fixed_groups":["certificate","subject","issuer","document","evidence"],
+  "projected_claims":["carbon_intensity","methodology_id","methodology_version","conformity_status"],
+  "date_paths":["/certificate/issued-at","/certificate/planned-issued-at"],
+  "allowed_fixed_paths":["/certificate/issued-at","/certificate/planned-issued-at"],
+  "timestamp_paths":["/certificate/issued-at","/certificate/planned-issued-at"],
+  "independent_hashes":{"pdf_sha256":true,"manifest_digest":true},
+  "digest_paths":["/document/pdf-sha256","/document/template-digest","/evidence/carbon-manifest-digest"],
+  "status_policy":{"phase2_result":"PREPARED","active_on_chain":false},
+  "allowed_dynamic_prefixes":["/attachments"]
+}

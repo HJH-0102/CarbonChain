@@ -1,0 +1,30 @@
+{
+  "id": "cc-carbon-evidence",
+  "version": "2",
+  "allow_unknown_paths": true,
+  "paths": [
+    {"path":"/profile/id","required":true,"value_type":"string","nullable":false},
+    {"path":"/profile/version","required":true,"value_type":"string","nullable":false},
+    {"path":"/profile/digest","required":true,"value_type":"string","nullable":false},
+    {"path":"/subject/battery_id","required":true,"value_type":"string","nullable":false},
+    {"path":"/calculation/methodology_id","required":true,"value_type":"string","nullable":false},
+    {"path":"/calculation/methodology_version","required":true,"value_type":"string","nullable":false},
+    {"path":"/calculation/basis","required":true,"value_type":"string","nullable":false},
+    {"path":"/calculation/boundary","required":true,"value_type":"string","nullable":false},
+    {"path":"/calculation/factor_catalog_version","required":true,"value_type":"string","nullable":false},
+    {"path":"/calculation/software_version","required":true,"value_type":"string","nullable":false},
+    {"path":"/calculation/rule-set-digest","required":true,"value_type":"string","nullable":false},
+    {"path":"/results/cradle-to-gate","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/cradle-to-grave","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/carbon-intensity","required":true,"value_type":"decimal","canonical_unit":"kgCO2e/kWh","nullable":false},
+    {"path":"/conformity/status","required":true,"value_type":"string","nullable":false},
+    {"path":"/conformity/rule-version","required":true,"value_type":"string","nullable":false},
+    {"path":"/results/C1","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/C2","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/C3","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/C4","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/C5","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/C6","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false},
+    {"path":"/results/C7","required":true,"value_type":"decimal","canonical_unit":"kgCO2e","nullable":false}
+  ]
+}

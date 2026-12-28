@@ -1,0 +1,14 @@
+node_modules/
+fixtures-private/
+artifacts/*.ptau
+artifacts/*.zkey
+artifacts/*.wtns
+artifacts/proof.json
+artifacts/public.json
+artifacts/*-proof.json
+artifacts/*-public.json
+artifacts/zk-a-test-result.json
+artifacts/*_0000.zkey
+artifacts/*_0001.zkey
+artifacts/carbon_intensity_lte_v1_js/
+tools/

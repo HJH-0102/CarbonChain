@@ -1,0 +1,223 @@
+name: carbonchain
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: ${CARBONCHAIN_APP_IMAGE:-carbonchain-api:source}
+  restart: unless-stopped
+  env_file:
+    - path: ${CARBONCHAIN_ENV_FILE:-.env}
+      required: false
+  networks: [application, v4]
+
+x-signer: &signer
+  <<: *app
+  env_file: []
+  command: ["python", "signing_service.py"]
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=16m"]
+  networks: [signers]
+  expose: ["8011"]
+  environment: &signer-env
+    CARBONCHAIN_SIGNING_SERVICE_TOKEN_FILE: /run/secrets/signing-service-token
+    CARBONCHAIN_JWT_SECRET_FILE: /run/secrets/jwt-secret
+    CARBONCHAIN_SIGNING_POLICY: /run/secrets/policy.json
+    CARBONCHAIN_SIGNING_SERVICE_HOST: 0.0.0.0
+    CARBONCHAIN_SIGNING_SERVICE_PORT: 8011
+    CARBONCHAIN_SIGNING_SERVICE_ALLOW_CONTAINER_BIND: "true"
+    CARBONCHAIN_ZK_BINDING_CHAIN_ID: ${CARBONCHAIN_ZK_BINDING_CHAIN_ID:-20261012}
+    CARBONCHAIN_ZK_BINDING_VERIFIER: ${CARBONCHAIN_ZK_BINDING_VERIFIER:-0x0000000000000000000000000000000000000000}
+    CARBONCHAIN_ZK_BINDING_POLICY_DIGEST: ${CARBONCHAIN_ZK_BINDING_POLICY_DIGEST:-sha256:replace-after-verifier-deploy}
+    CARBONCHAIN_EVIDENCE_SIGNING_CHAIN_ID: ${CARBONCHAIN_EVIDENCE_SIGNING_CHAIN_ID:-20261012}
+    CARBONCHAIN_EVIDENCE_SIGNING_VERIFYING_CONTRACT: ${CARBONCHAIN_EVIDENCE_SIGNING_VERIFYING_CONTRACT:-0x0000000000000000000000000000000000000000}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8011/health', timeout=2)"]
+    interval: 10s
+    timeout: 3s
+    retries: 12
+
+x-besu: &besu
+  image: ${BESU_IMAGE:-hyperledger/besu:26.9.0}
+  restart: unless-stopped
+  environment:
+    BESU_OPTS: ${BESU_OPTS:--Xms32m -Xmx96m -XX:+UseG1GC}
+  mem_limit: 256m
+  networks: [v4]
+  command: &besu-command
+    - --data-path=/data
+    - --genesis-file=/network/genesis.json
+    - --node-private-key-file=/node/key
+    - --static-nodes-file=/network/static-nodes.json
+    - --p2p-host=0.0.0.0
+    - --p2p-port=30303
+    - --discovery-enabled=false
+    - --min-gas-price=0
+    - --data-storage-format=BONSAI
+    - --rpc-http-enabled=true
+    - --rpc-http-host=0.0.0.0
+    - --rpc-http-port=8545
+    - --rpc-http-api=ETH,NET,WEB3,QBFT
+    - --host-allowlist=localhost,127.0.0.1,validator-regulator,validator-manufacturer,validator-operator,validator-recycler
+    - --logging=INFO
+
+x-zk-policy-mount: &zk-policy-mount
+  type: bind
+  source: ${CARBONCHAIN_ZK_POLICY_FILE:-./.runtime/CarbonChainZKProductPolicyV2.json}
+  target: /runtime/zk/CarbonChainZKProductPolicyV2.json
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-carbonchain_green}
+      POSTGRES_USER: ${POSTGRES_USER:-carbonchain}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      - ${POSTGRES_DATA_DIR:-./.runtime/postgres}:/var/lib/postgresql/data
+      - ${POSTGRES_PASSWORD_FILE:-./.runtime/secrets/postgres_password}:/run/secrets/postgres_password:ro
+    ports: ["127.0.0.1:${POSTGRES_HOST_PORT:-55433}:5432"]
+    networks: [application]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+
+  api:
+    <<: *app
+    networks: [application, signers, v4]
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "info"]
+    ports: ["127.0.0.1:${API_HOST_PORT:-18081}:8000"]
+    environment:
+      CARBONCHAIN_ZK_POLICY_FILE: /runtime/zk/CarbonChainZKProductPolicyV2.json
+      CARBONCHAIN_SIGNER_TOKEN_ORG_REGULATOR_FILE: /run/signer-tokens/ORG-REGULATOR/signing-service-token
+      CARBONCHAIN_SIGNER_TOKEN_ORG_SUPPLIER_FILE: /run/signer-tokens/ORG-SUPPLIER/signing-service-token
+      CARBONCHAIN_SIGNER_TOKEN_ORG_MANUFACTURER_FILE: /run/signer-tokens/ORG-MANUFACTURER/signing-service-token
+      CARBONCHAIN_SIGNER_TOKEN_ORG_LOGISTICS_FILE: /run/signer-tokens/ORG-LOGISTICS/signing-service-token
+      CARBONCHAIN_SIGNER_TOKEN_ORG_OPERATOR_FILE: /run/signer-tokens/ORG-OPERATOR/signing-service-token
+      CARBONCHAIN_SIGNER_TOKEN_ORG_SECOND_LIFE_FILE: /run/signer-tokens/ORG-SECOND-LIFE/signing-service-token
+      CARBONCHAIN_SIGNER_TOKEN_ORG_RECYCLER_FILE: /run/signer-tokens/ORG-RECYCLER/signing-service-token
+    volumes:
+      - *zk-policy-mount
+      - ${JWT_SECRET_FILE:-./.runtime/secrets/jwt-secret}:/run/secrets/jwt-secret:ro
+      - ${CERTIFICATE_DIR:-./.runtime/certificates}:/app/certificates
+      - ${CARBONCHAIN_SIGNER_TOKEN_ORG_REGULATOR_FILE:-./.runtime/signer-secrets/ORG-REGULATOR/signing-service-token}:/run/signer-tokens/ORG-REGULATOR/signing-service-token:ro
+      - ${CARBONCHAIN_SIGNER_TOKEN_ORG_SUPPLIER_FILE:-./.runtime/signer-secrets/ORG-SUPPLIER/signing-service-token}:/run/signer-tokens/ORG-SUPPLIER/signing-service-token:ro
+      - ${CARBONCHAIN_SIGNER_TOKEN_ORG_MANUFACTURER_FILE:-./.runtime/signer-secrets/ORG-MANUFACTURER/signing-service-token}:/run/signer-tokens/ORG-MANUFACTURER/signing-service-token:ro
+      - ${CARBONCHAIN_SIGNER_TOKEN_ORG_LOGISTICS_FILE:-./.runtime/signer-secrets/ORG-LOGISTICS/signing-service-token}:/run/signer-tokens/ORG-LOGISTICS/signing-service-token:ro
+      - ${CARBONCHAIN_SIGNER_TOKEN_ORG_OPERATOR_FILE:-./.runtime/signer-secrets/ORG-OPERATOR/signing-service-token}:/run/signer-tokens/ORG-OPERATOR/signing-service-token:ro
+      - ${CARBONCHAIN_SIGNER_TOKEN_ORG_SECOND_LIFE_FILE:-./.runtime/signer-secrets/ORG-SECOND-LIFE/signing-service-token}:/run/signer-tokens/ORG-SECOND-LIFE/signing-service-token:ro
+      - ${CARBONCHAIN_SIGNER_TOKEN_ORG_RECYCLER_FILE:-./.runtime/signer-secrets/ORG-RECYCLER/signing-service-token}:/run/signer-tokens/ORG-RECYCLER/signing-service-token:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  migration:
+    <<: *app
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    networks: [application]
+    environment:
+      CARBONCHAIN_ENV: migration
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  relayer:
+    <<: *app
+    command: ["python", "-m", "relayer_worker"]
+    networks: [application, v4]
+    volumes:
+      - ${JWT_SECRET_FILE:-./.runtime/secrets/jwt-secret}:/run/secrets/jwt-secret:ro
+      - ${RELAYER_KEY_FILE:-./.runtime/secrets/relayer.key}:/run/relayer/relayer.key:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  validator-regulator:
+    <<: *besu
+    hostname: validator-regulator
+    volumes:
+      - ${BESU_PUBLIC_DIR:-./.runtime/besu-public}:/network:ro
+      - ${BESU_REGULATOR_SECRET_DIR:-./.runtime/besu/validator-regulator}:/node:ro
+      - ${BESU_REGULATOR_DATA_DIR:-./.runtime/besu/data/validator-regulator}:/data
+    ports: ["127.0.0.1:18545:8545"]
+    networks: {v4: {ipv4_address: 172.31.0.11}}
+  validator-manufacturer:
+    <<: *besu
+    hostname: validator-manufacturer
+    volumes:
+      - ${BESU_PUBLIC_DIR:-./.runtime/besu-public}:/network:ro
+      - ${BESU_MANUFACTURER_SECRET_DIR:-./.runtime/besu/validator-manufacturer}:/node:ro
+      - ${BESU_MANUFACTURER_DATA_DIR:-./.runtime/besu/data/validator-manufacturer}:/data
+    ports: ["127.0.0.1:18546:8545"]
+    networks: {v4: {ipv4_address: 172.31.0.12}}
+  validator-operator:
+    <<: *besu
+    hostname: validator-operator
+    volumes:
+      - ${BESU_PUBLIC_DIR:-./.runtime/besu-public}:/network:ro
+      - ${BESU_OPERATOR_SECRET_DIR:-./.runtime/besu/validator-operator}:/node:ro
+      - ${BESU_OPERATOR_DATA_DIR:-./.runtime/besu/data/validator-operator}:/data
+    ports: ["127.0.0.1:18547:8545"]
+    networks: {v4: {ipv4_address: 172.31.0.13}}
+  validator-recycler:
+    <<: *besu
+    hostname: validator-recycler
+    volumes:
+      - ${BESU_PUBLIC_DIR:-./.runtime/besu-public}:/network:ro
+      - ${BESU_RECYCLER_SECRET_DIR:-./.runtime/besu/validator-recycler}:/node:ro
+      - ${BESU_RECYCLER_DATA_DIR:-./.runtime/besu/data/validator-recycler}:/data
+    ports: ["127.0.0.1:18548:8545"]
+    networks: {v4: {ipv4_address: 172.31.0.14}}
+
+  signer-regulator:
+    <<: *signer
+    environment: {<<: *signer-env, SIGNER_ORGANIZATION_ID: ORG-REGULATOR}
+    volumes:
+      - "${SIGNER_REGULATOR_SECRET_DIR:-./.runtime/signer-secrets/ORG-REGULATOR}:/run/secrets:ro"
+      - *zk-policy-mount
+  signer-supplier:
+    <<: *signer
+    environment: {<<: *signer-env, SIGNER_ORGANIZATION_ID: ORG-SUPPLIER}
+    volumes:
+      - "${SIGNER_SUPPLIER_SECRET_DIR:-./.runtime/signer-secrets/ORG-SUPPLIER}:/run/secrets:ro"
+      - *zk-policy-mount
+  signer-manufacturer:
+    <<: *signer
+    environment: {<<: *signer-env, SIGNER_ORGANIZATION_ID: ORG-MANUFACTURER}
+    volumes:
+      - "${SIGNER_MANUFACTURER_SECRET_DIR:-./.runtime/signer-secrets/ORG-MANUFACTURER}:/run/secrets:ro"
+      - *zk-policy-mount
+  signer-logistics:
+    <<: *signer
+    environment: {<<: *signer-env, SIGNER_ORGANIZATION_ID: ORG-LOGISTICS}
+    volumes:
+      - "${SIGNER_LOGISTICS_SECRET_DIR:-./.runtime/signer-secrets/ORG-LOGISTICS}:/run/secrets:ro"
+      - *zk-policy-mount
+  signer-operator:
+    <<: *signer
+    environment: {<<: *signer-env, SIGNER_ORGANIZATION_ID: ORG-OPERATOR}
+    volumes:
+      - "${SIGNER_OPERATOR_SECRET_DIR:-./.runtime/signer-secrets/ORG-OPERATOR}:/run/secrets:ro"
+      - *zk-policy-mount
+  signer-second-life:
+    <<: *signer
+    environment: {<<: *signer-env, SIGNER_ORGANIZATION_ID: ORG-SECOND-LIFE}
+    volumes:
+      - "${SIGNER_SECOND_LIFE_SECRET_DIR:-./.runtime/signer-secrets/ORG-SECOND-LIFE}:/run/secrets:ro"
+      - *zk-policy-mount
+  signer-recycler:
+    <<: *signer
+    environment: {<<: *signer-env, SIGNER_ORGANIZATION_ID: ORG-RECYCLER}
+    volumes:
+      - "${SIGNER_RECYCLER_SECRET_DIR:-./.runtime/signer-secrets/ORG-RECYCLER}:/run/secrets:ro"
+      - *zk-policy-mount
+
+networks:
+  application: {internal: true}
+  signers: {internal: true}
+  v4:
+    name: ${COMPOSE_PROJECT_NAME:-carbonchain}-v4
+    ipam: {config: [{subnet: 172.31.0.0/24}]}

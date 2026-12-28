@@ -1,0 +1,6 @@
+{
+  "solcVersion": "0.8.37+commit.f401782d.Emscripten.clang",
+  "creationBytecodeSha256": "sha256:8de85c8fc6aee4d432ac6495b525c5a2a7215317cac0d2f8be70143661196c2a",
+  "runtimeBytecodeSha256": "sha256:d50a567c221061fb923f08f3c5d261a8c7e21798cfbd883b4e612ad311802f1e",
+  "abiEntries": 1
+}

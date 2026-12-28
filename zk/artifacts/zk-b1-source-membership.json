@@ -1,0 +1,17 @@
+{
+  "protocol": "CarbonChain:ZKSourceLeafMembership:v1",
+  "packageId": "27e4d673-457c-432c-93b8-da74ca90c55e",
+  "manifestDigest": "sha256:ad2bea25aba4b05af6128bef6dc21ed33925f466c2c58271a81bb2dc7dfa3067",
+  "manifestRoot": "sha256:3f8de576ccb6ab22c540a07d2859e70a8fa72ba627842252801c16b576bdf45a",
+  "path": "/results/carbon-intensity",
+  "sourceLeafHash": "sha256:55e59226cbe82782a152069ee76bab307a62ce47f0edec4e1fdb8738df0e3aea",
+  "sourceLeafIndex": 42,
+  "sourceTreeSize": 46,
+  "auditPath": [
+    "sha256:83bbbd3c64f2997c23b7b0a7c46471c6e5e7d24e8fa9f468c8f0d32879f05d99",
+    "sha256:dd1711e5d6b2b7ea32ecdebe551a6977a78b009884f6b0e631fcdbf562eb0bd2",
+    "sha256:c32aec996248d32592e3ca7aaba98d490ade36d3f9220c5ad49a09940e0da511",
+    "sha256:f259581afe0c6aa3e79d994d4b03cab69bc7ef8012914a983066076300f10e90",
+    "sha256:98986f27a02316b7deff4c740b9adade858ec14d99fec1316c6897c0335c56e6"
+  ]
+}

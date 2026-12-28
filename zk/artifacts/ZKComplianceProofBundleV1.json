@@ -1,0 +1,178 @@
+{
+  "protocol": "CarbonChain:ZKComplianceProofBundle:v1",
+  "bundleVersion": "1",
+  "source": {
+    "packageId": "27e4d673-457c-432c-93b8-da74ca90c55e",
+    "subject": {
+      "id": "GREEN-BATTERY-P5E-20261014",
+      "type": "battery"
+    },
+    "manifest": {
+      "merkle": {
+        "root": "sha256:3f8de576ccb6ab22c540a07d2859e70a8fa72ba627842252801c16b576bdf45a",
+        "scheme": "cc-merkle-rfc6962-v1",
+        "leaf_count": 46,
+        "hash_algorithm": "sha-256"
+      },
+      "schema": {
+        "id": "cc-carbon-evidence",
+        "digest": "sha256:4c37700045a7e03fb6f14a5cb158b763f4e6d6cbf68dcff53f924c87a9f22aef",
+        "version": "2"
+      },
+      "subject": {
+        "id": "GREEN-BATTERY-P5E-20261014",
+        "type": "battery"
+      },
+      "version": "1",
+      "evidence": {
+        "version": 1,
+        "series_id": "e86da44b-9562-4b4d-85c9-6b76fdbb19da",
+        "previous_manifest_digest": null
+      },
+      "protocol": "cc-evidence-manifest",
+      "operation": {
+        "id": "carbon.calculation:GREEN-BATTERY-P5E-20261014",
+        "type": "carbon.calculation"
+      },
+      "package_id": "27e4d673-457c-432c-93b8-da74ca90c55e",
+      "prepared_at": "2026-10-13T17:23:52.144Z",
+      "canonicalization": {
+        "scheme": "cc-evidence-c14n-v1"
+      }
+    },
+    "manifestDigest": "sha256:ad2bea25aba4b05af6128bef6dc21ed33925f466c2c58271a81bb2dc7dfa3067",
+    "evidenceAttestations": [
+      {
+        "organizationCode": "ORG-MANUFACTURER",
+        "keyId": "manufacturer-final-49dc2241",
+        "role": "business",
+        "purpose": "evidence.assert",
+        "address": "0x73ec4e7d0dea913604e17abea4fab84e46597017",
+        "publicKey": "0x04d57ea1c19a26ee859d5b5bfb28a1fd43512725f51821dab5f1c9c2337fd0f8c886e95e4b73010aec002404b09d3356de131ed2876fffc7d4b30913b6ba0ec593",
+        "status": "ACTIVE",
+        "validFrom": "2026-10-11T20:26:32.065000Z",
+        "validUntil": null,
+        "signedAt": 1791912248,
+        "deadline": 1791912548,
+        "nonce": "0xaa55ed825a168a857513032edf98f0f1cff6d8c0ec58c45c89e854c0859af40b",
+        "assertion": {
+          "nonce": "0xaa55ed825a168a857513032edf98f0f1cff6d8c0ec58c45c89e854c0859af40b",
+          "deadline": 1791912548,
+          "signedAt": 1791912248,
+          "keyIdHash": "0xd0eeb5bf40995ab9b9b0359b04e56dbe2852c0640afef7c8ff85eb2480cf5247",
+          "purposeHash": "0xb12f3b29bba36f8242c7c5b99806656e5b4c05725776a48491ae28ecc9aae2bc",
+          "packageIdHash": "0x4f789a972b671d28eed3b0343b70c4a6509c5b70d67aaad606fc3b9cca733abe",
+          "subjectIdHash": "0xc30afdea16886eee85f7c257783ee121905363fc28d2a37e124be53fb3148f47",
+          "manifestDigest": "0xad2bea25aba4b05af6128bef6dc21ed33925f466c2c58271a81bb2dc7dfa3067",
+          "evidenceVersion": 1,
+          "operationIdHash": "0xa2c39a22e3f60fff601448f4820844309181b449567eb8dcd11b74a462fe6177",
+          "subjectTypeHash": "0xa3dff00f6f863c6e9712ee43c469b14000a9f63073ae34afaa647763cb18c186",
+          "operationTypeHash": "0x988fb92bce505d3bdb7480638960e7c444d6c57e3d82e7c6d58928341322d4f8",
+          "organizationIdHash": "0x7b59323619336c26b2f682cafae2501c2abac62f19674176848a9596e1cc15de"
+        },
+        "assertionDigest": "0x5073e9b51f96d74be96e99c0d8b6c0bf828ffb23174c074e45eb7f3fc71601a1",
+        "signature": "0x32b27ee79692200448607c30750c40a87a6581c88ebd8475b3690fcffda687375a4526bd69fd8d7a1de24b18b068ac73b5cb1875a8236bef0c754d693895bc591b"
+      }
+    ],
+    "attestationSetDigest": "0xced8105e6112c1944eab6989d3ce769d3ebc61dbb82a02c64cc0038f879f0da2"
+  },
+  "sourceLeafMembership": {
+    "path": "/results/carbon-intensity",
+    "sourceLeafHash": "sha256:55e59226cbe82782a152069ee76bab307a62ce47f0edec4e1fdb8738df0e3aea",
+    "sourceLeafIndex": 42,
+    "sourceTreeSize": 46,
+    "auditPath": [
+      "sha256:83bbbd3c64f2997c23b7b0a7c46471c6e5e7d24e8fa9f468c8f0d32879f05d99",
+      "sha256:dd1711e5d6b2b7ea32ecdebe551a6977a78b009884f6b0e631fcdbf562eb0bd2",
+      "sha256:c32aec996248d32592e3ca7aaba98d490ade36d3f9220c5ad49a09940e0da511",
+      "sha256:f259581afe0c6aa3e79d994d4b03cab69bc7ef8012914a983066076300f10e90",
+      "sha256:98986f27a02316b7deff4c740b9adade858ec14d99fec1316c6897c0335c56e6"
+    ]
+  },
+  "policy": {
+    "protocol": "CarbonChain:ZKCompliancePolicy:v1",
+    "policyVersion": "1",
+    "predicateId": "CC-ZK-CARBON-INTENSITY-LTE-25-v1",
+    "sourcePath": "/results/carbon-intensity",
+    "operator": "<=",
+    "unit": "kgCO2e/kWh",
+    "scale": 1000000,
+    "thresholdScaled": 25000000,
+    "proofSystem": "groth16",
+    "curve": "bn254",
+    "circuitId": "cc-zk-carbon-intensity-lte-v1",
+    "r1csSha256": "sha256:d4cd0042897b6f758029099b7a06ac78d591d28cbec01fe88774e3f2f6656a4e",
+    "verificationKeySha256": "sha256:7f43ba0bd9ef849cbf9769574c323043eaf2fccc5ebe3c629054a1803267762e",
+    "chainId": 20261012,
+    "verifierContract": "0xc6caf55f0d40d32ea6a4cef083222d945c363d1e",
+    "verifierRuntimeKeccak": "0xca15fd5cd99e1ed6d127a8a4143a2ca5cbd4b2ee5cb7c9a3b648537cca64daf1",
+    "classification": "CarbonChain competition/demo compliance policy",
+    "policyDigest": "sha256:8edb20f5402b51087a20c80e877aba12bd7ee0cb673e0c83f817e903cd5b4a6c"
+  },
+  "commitment": "5974162749094167461096239530332477742178538037307340156948474785327691843656",
+  "proof": {
+    "pi_a": [
+      "15052987991849608301482853913242963632590862904852710412142211280155022073429",
+      "18650113378571990498726836640712602450724381412925148403491514857084364289082",
+      "1"
+    ],
+    "pi_b": [
+      [
+        "12360515848818358419009697243333928917868539042238745096038286868462972680748",
+        "3653754879035329550429867914243185468226637600902180229742589908072544509561"
+      ],
+      [
+        "1547116235586462430769679634903600012531873319354858058844884498458145377494",
+        "11451265963043899963640400565288689510389614138272151008587762398104967117775"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "pi_c": [
+      "4042313256764570583614320454523880894742782080750366031408233843609431141478",
+      "4506763481175550933986644254337286887299437069161404321559371558415925109897",
+      "1"
+    ],
+    "protocol": "groth16",
+    "curve": "bn128"
+  },
+  "publicSignals": [
+    "5974162749094167461096239530332477742178538037307340156948474785327691843656",
+    "230184461104117744447351273559955742419",
+    "75963067793000727136361859416858439783",
+    "25000000"
+  ],
+  "binding": {
+    "protocol": "CarbonChain:ZKComplianceBinding:v1",
+    "bindingVersion": "1",
+    "message": {
+      "sourceManifestDigest": "0xad2bea25aba4b05af6128bef6dc21ed33925f466c2c58271a81bb2dc7dfa3067",
+      "sourceAttestationSetDigest": "0xced8105e6112c1944eab6989d3ce769d3ebc61dbb82a02c64cc0038f879f0da2",
+      "sourcePackageIdHash": "0x4f789a972b671d28eed3b0343b70c4a6509c5b70d67aaad606fc3b9cca733abe",
+      "sourceLeafHash": "0x55e59226cbe82782a152069ee76bab307a62ce47f0edec4e1fdb8738df0e3aea",
+      "sourceLeafIndex": 42,
+      "sourceTreeSize": 46,
+      "sourcePathHash": "0x1906b8acf04287f0d9912fe2e09edc08dca7cc2e4e329fc129ac68a9183b6422",
+      "predicateIdHash": "0x9df8dc4de9de435635ddf09194419ff98878e64f4323a6ec3ef265a70262e0ef",
+      "policyDigest": "0x8edb20f5402b51087a20c80e877aba12bd7ee0cb673e0c83f817e903cd5b4a6c",
+      "commitment": "5974162749094167461096239530332477742178538037307340156948474785327691843656",
+      "organizationIdHash": "0x7b59323619336c26b2f682cafae2501c2abac62f19674176848a9596e1cc15de",
+      "keyIdHash": "0xd0eeb5bf40995ab9b9b0359b04e56dbe2852c0640afef7c8ff85eb2480cf5247",
+      "purposeHash": "0x0d1ec03c73ed0bd6aa66b25a9cd659884772e78d96d94840eb42524cdd887a50",
+      "signedAt": 1791940668,
+      "deadline": 1791940968,
+      "nonce": "0x245286074da774d9e7d8f774c01adbf1718dc668a1daf5eb9232e1f79889780c"
+    },
+    "signature": "0xdc47164a2f9796b4aac81dc6856faee599e57215cab9ae6d709a69f3c8b4a0406af6fe8b5641a0b359ef021d3b2e4bb79fa8492242fc9af80af1cbcfd9237c371b",
+    "keyId": "manufacturer-final-49dc2241",
+    "organizationId": "ORG-MANUFACTURER"
+  },
+  "verifier": {
+    "chainId": 20261012,
+    "contract": "0xc6caf55f0d40d32ea6a4cef083222d945c363d1e",
+    "runtimeKeccak": "0xca15fd5cd99e1ed6d127a8a4143a2ca5cbd4b2ee5cb7c9a3b648537cca64daf1"
+  },
+  "contentDigest": "sha256:225b48e2b9d400cb43bea12146412747fad031135575fdc39cb86783c97e0476"
+}

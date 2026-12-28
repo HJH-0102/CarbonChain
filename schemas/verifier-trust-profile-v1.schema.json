@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://carbonchain.example/schemas/verifier-trust-profile-v1.schema.json",
+  "title": "VerifierTrustProfileV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "eip712Domain", "chain", "organizations", "signingKeys", "acceptedSchemas", "acceptedProfiles", "trustProfileDigest"],
+  "properties": {
+    "protocol": {"const": "CarbonChain:VerifierTrustProfile:v1"},
+    "eip712Domain": {"$ref": "#/$defs/domain"},
+    "chain": {
+      "type": "object", "additionalProperties": false,
+      "required": ["chainId", "genesisHash", "contractAddress", "runtimeKeccak", "validators"],
+      "properties": {
+        "chainId": {"type": "integer", "minimum": 1},
+        "genesisHash": {"$ref": "#/$defs/hex32"},
+        "contractAddress": {"$ref": "#/$defs/address"},
+        "runtimeKeccak": {"$ref": "#/$defs/hex32"},
+        "validators": {"type": "array", "items": {"$ref": "#/$defs/address"}, "minItems": 1, "uniqueItems": true}
+      }
+    },
+    "organizations": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["organizationCode", "organizationIdHash", "organizationType"], "properties": {"organizationCode": {"type": "string", "minLength": 1}, "organizationIdHash": {"$ref": "#/$defs/hex32"}, "organizationType": {"enum": ["manufacturer", "supplier", "logistics", "operator", "second_life", "recycler", "regulator"]}}}},
+    "signingKeys": {"type": "array", "items": {"$ref": "#/$defs/key"}},
+    "acceptedSchemas": {"type": "array", "items": {"$ref": "#/$defs/schemaDigestRecord"}},
+    "acceptedProfiles": {"type": "array", "items": {"$ref": "#/$defs/profileDigestRecord"}},
+    "verificationPolicy": {"$ref": "#/$defs/verificationPolicy"},
+    "trustProfileDigest": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "hex32": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+    "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$"},
+    "domain": {"type": "object", "additionalProperties": false, "required": ["name", "version", "chainId", "verifyingContract"], "properties": {"name": {"const": "CarbonChain Evidence Protocol"}, "version": {"const": "1"}, "chainId": {"type": "integer", "minimum": 1}, "verifyingContract": {"$ref": "#/$defs/address"}}},
+    "instant": {"type": ["string", "null"], "format": "date-time"},
+    "key": {"type": "object", "additionalProperties": false, "required": ["keyId", "organizationCode", "role", "address", "publicKey", "status", "validFrom", "validUntil", "activatedAt", "revokedAt", "revocationEffectiveAt"], "properties": {"keyId": {"type": "string", "minLength": 1}, "organizationCode": {"type": "string", "minLength": 1}, "role": {"enum": ["business", "certificate_issuer"]}, "address": {"$ref": "#/$defs/address"}, "publicKey": {"type": "string", "pattern": "^0x04[0-9a-fA-F]{128}$"}, "status": {"enum": ["PENDING", "ACTIVE", "RETIRED", "REVOKED"]}, "validFrom": {"type": "string", "format": "date-time"}, "validUntil": {"$ref": "#/$defs/instant"}, "activatedAt": {"$ref": "#/$defs/instant"}, "revokedAt": {"$ref": "#/$defs/instant"}, "revocationEffectiveAt": {"$ref": "#/$defs/instant"}}},
+    "schemaDigestRecord": {"type": "object", "additionalProperties": false, "required": ["schemaId", "schemaVersion", "digest"], "properties": {"schemaId": {"type": "string"}, "schemaVersion": {"type": "string"}, "digest": {"$ref": "#/$defs/sha256"}}},
+    "profileDigestRecord": {"type": "object", "additionalProperties": false, "required": ["profileId", "profileVersion", "digest"], "properties": {"profileId": {"type": "string"}, "profileVersion": {"type": "string"}, "digest": {"$ref": "#/$defs/sha256"}}},
+    "verificationPolicy": {"type": "object", "additionalProperties": false, "required": ["verifierAddress", "verifierRuntimeKeccak", "policyDigest", "chainId", "thresholdScaled", "scale", "chainQuorum", "zkQuorum"], "properties": {"verifierAddress": {"$ref": "#/$defs/address"}, "verifierRuntimeKeccak": {"$ref": "#/$defs/hex32"}, "policyDigest": {"$ref": "#/$defs/sha256"}, "chainId": {"type": "integer", "minimum": 1}, "thresholdScaled": {"type": "integer", "minimum": 1}, "scale": {"type": "integer", "minimum": 1}, "chainQuorum": {"type": "integer", "minimum": 1}, "zkQuorum": {"type": "integer", "minimum": 1}}}
+  }
+}

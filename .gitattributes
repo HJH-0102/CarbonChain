@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.service text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.mako text eol=lf
+*.ini text eol=lf
+*.sol text eol=lf

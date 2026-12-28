@@ -1,0 +1,20 @@
+{
+  "contract": "CarbonPassportRegistryV4",
+  "semantic_version": "4.0.0-p4a",
+  "solidity": "0.8.30",
+  "openzeppelin": "5.4.0",
+  "evmVersion": "paris",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "viaIR": false,
+  "source_sha256": "bfef8498d0e16800b9a427beba2893027b99b7ddd4135e4e13cc5e3f34e12a9b",
+  "abi_sha256": "a575d12725e29eb6ab339b947e7966cb4412646c79d55f95209383498f2ab622",
+  "creation_bytecode_sha256": "1a02f5fa9a84f941f3a8471b1963cef92341fe6d9f58c7a44f374ca1f9ebc3c1",
+  "runtime_bytecode_sha256": "5d4650c535a9e9356fbae270d2f12908b503ee6361386eba4f6cf9bc555b8fbf",
+  "creationBytecodeSha256": "1a02f5fa9a84f941f3a8471b1963cef92341fe6d9f58c7a44f374ca1f9ebc3c1",
+  "runtimeBytecodeSha256": "5d4650c535a9e9356fbae270d2f12908b503ee6361386eba4f6cf9bc555b8fbf",
+  "creationBytecodeKeccak256": "0xc091b0e0e4c57e89d1738e5f75c75594737f585c5aab8f59e98ef9844b7dfde2",
+  "runtimeBytecodeKeccak256": "0x2fa8f64a7dd639886d621d841b92abcd43ee477e19c5e1d5c7e9d99245137788"
+}

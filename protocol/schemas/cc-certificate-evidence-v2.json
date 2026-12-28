@@ -1,0 +1,24 @@
+{
+  "id":"cc-certificate-evidence","version":"2","allow_unknown_paths":true,
+  "paths":[
+    {"path":"/profile/id","required":true,"value_type":"string","nullable":false},
+    {"path":"/profile/version","required":true,"value_type":"string","nullable":false},
+    {"path":"/profile/digest","required":true,"value_type":"string","nullable":false},
+    {"path":"/certificate/id","required":true,"value_type":"string","nullable":false},
+    {"path":"/certificate/serial","required":true,"value_type":"string","nullable":false},
+    {"path":"/certificate/revision","required":true,"value_type":"integer","nullable":false},
+    {"path":"/certificate/status","required":true,"value_type":"string","nullable":false},
+    {"path":"/certificate/grade","required":true,"value_type":"string","nullable":false},
+    {"path":"/subject/passport-id","required":true,"value_type":"string","nullable":false},
+    {"path":"/issuer/organization-id","required":true,"value_type":"string","nullable":false},
+    {"path":"/document/pdf-sha256","required":true,"value_type":"string","nullable":false},
+    {"path":"/document/template-digest","required":true,"value_type":"string","nullable":false},
+    {"path":"/evidence/carbon-manifest-digest","required":true,"value_type":"string","nullable":false}
+    ,{"path":"/certificate/issued-at","required":false,"value_type":"string","nullable":false}
+    ,{"path":"/certificate/planned-issued-at","required":false,"value_type":"string","nullable":false}
+    ,{"path":"/claims/carbon-intensity","required":true,"value_type":"decimal","canonical_unit":"kgCO2e/kWh","nullable":false}
+    ,{"path":"/claims/methodology-id","required":true,"value_type":"string","nullable":false}
+    ,{"path":"/claims/methodology-version","required":true,"value_type":"string","nullable":false}
+    ,{"path":"/claims/conformity-status","required":true,"value_type":"string","nullable":false}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "result": "VALID_COMPLIANT",
+  "checks": {
+    "bundleContentDigest": true,
+    "policyDigest": true,
+    "manifestDigest": true,
+    "attestationSetDigest": true,
+    "sourceLeafMembership": true,
+    "bindingSignature": true,
+    "sourceV4AnchorQuorum": "4/4",
+    "verifierCodeQuorum": "4/4",
+    "offchainGroth16": "PASS",
+    "onchainVerifyProofQuorum": "4/4"
+  },
+  "bindingRecoveredAddress": "0x73Ec4e7d0Dea913604E17Abea4Fab84e46597017",
+  "tamper": {
+    "proof": "INVALID / ZK_PROOF_INVALID",
+    "binding": "INVALID / ZK_BINDING_SIGNATURE_INVALID",
+    "policy": "INVALID / ZK_POLICY_MISMATCH"
+  }
+}

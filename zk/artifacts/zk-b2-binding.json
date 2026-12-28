@@ -1,0 +1,25 @@
+{
+  "protocol": "CarbonChain:ZKComplianceBinding:v1",
+  "bindingVersion": "1",
+  "message": {
+    "sourceManifestDigest": "0xad2bea25aba4b05af6128bef6dc21ed33925f466c2c58271a81bb2dc7dfa3067",
+    "sourceAttestationSetDigest": "0xced8105e6112c1944eab6989d3ce769d3ebc61dbb82a02c64cc0038f879f0da2",
+    "sourcePackageIdHash": "0x4f789a972b671d28eed3b0343b70c4a6509c5b70d67aaad606fc3b9cca733abe",
+    "sourceLeafHash": "0x55e59226cbe82782a152069ee76bab307a62ce47f0edec4e1fdb8738df0e3aea",
+    "sourceLeafIndex": 42,
+    "sourceTreeSize": 46,
+    "sourcePathHash": "0x1906b8acf04287f0d9912fe2e09edc08dca7cc2e4e329fc129ac68a9183b6422",
+    "predicateIdHash": "0x9df8dc4de9de435635ddf09194419ff98878e64f4323a6ec3ef265a70262e0ef",
+    "policyDigest": "0x8edb20f5402b51087a20c80e877aba12bd7ee0cb673e0c83f817e903cd5b4a6c",
+    "commitment": 5974162749094167461096239530332477742178538037307340156948474785327691843656,
+    "organizationIdHash": "0x7b59323619336c26b2f682cafae2501c2abac62f19674176848a9596e1cc15de",
+    "keyIdHash": "0xd0eeb5bf40995ab9b9b0359b04e56dbe2852c0640afef7c8ff85eb2480cf5247",
+    "purposeHash": "0x0d1ec03c73ed0bd6aa66b25a9cd659884772e78d96d94840eb42524cdd887a50",
+    "signedAt": 1791940668,
+    "deadline": 1791940968,
+    "nonce": "0x245286074da774d9e7d8f774c01adbf1718dc668a1daf5eb9232e1f79889780c"
+  },
+  "signature": "0xdc47164a2f9796b4aac81dc6856faee599e57215cab9ae6d709a69f3c8b4a0406af6fe8b5641a0b359ef021d3b2e4bb79fa8492242fc9af80af1cbcfd9237c371b",
+  "keyId": "manufacturer-final-49dc2241",
+  "organizationId": "ORG-MANUFACTURER"
+}

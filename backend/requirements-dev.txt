@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==8.3.5
+httpx==0.28.1
+eth-tester[py-evm]==0.13.0b1
+jsonschema==4.26.0
+

@@ -1,0 +1,17 @@
+{
+  "setupId": "cc-zk-carbon-intensity-lte-v1-groth16-setup-v2",
+  "circuitId": "cc-zk-carbon-intensity-lte-v1",
+  "predicateId": "CC-ZK-CARBON-INTENSITY-LTE-25-v1",
+  "sourcePath": "/results/carbon-intensity",
+  "operator": "<=",
+  "unit": "kgCO2e/kWh",
+  "scale": 1000000,
+  "thresholdScaled": 25000000,
+  "proofSystem": "groth16",
+  "curve": "bn254",
+  "r1csSha256": "sha256:d4cd0042897b6f758029099b7a06ac78d591d28cbec01fe88774e3f2f6656a4e",
+  "verificationKeySha256": "sha256:cf45daab83eb777d22e06f9a4b4642e29f818b0d3c1404539f0c99f37f431045",
+  "policyDigest": "sha256:replace-after-verifier-deploy",
+  "chainId": 0,
+  "verifierContract": "0x0000000000000000000000000000000000000000"
+}

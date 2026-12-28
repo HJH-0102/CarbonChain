@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://carbonchain.example/schemas/verification-bundle-v1.schema.json",
+  "title": "VerificationBundleV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "bundleVersion", "bundleMode", "trustProfileDigest", "packageId", "packageIdHash", "evidenceVersion", "manifest", "manifestDigest", "attestations", "attestationCount", "attestationSetDigest", "contentDigest"],
+  "properties": {
+    "protocol": {"const": "CarbonChain:VerificationBundle:v1"}, "bundleVersion": {"const": "1"}, "bundleMode": {"enum": ["FULL", "SELECTIVE"]},
+    "trustProfileDigest": {"$ref": "#/$defs/sha256"}, "packageId": {"type": "string"}, "packageIdHash": {"$ref": "#/$defs/hex32"}, "evidenceVersion": {"type": "integer", "minimum": 1},
+    "manifest": {"type": "object"}, "manifestDigest": {"$ref": "#/$defs/sha256"}, "attestations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/attestation"}}, "attestationCount": {"type": "integer", "minimum": 1}, "attestationSetDigest": {"$ref": "#/$defs/hex32"}, "contentDigest": {"$ref": "#/$defs/sha256"},
+    "evidenceItems": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["protocol", "version", "path", "item", "salt"], "properties": {"protocol": {"type": "string"}, "version": {"type": "string"}, "path": {"type": "string"}, "item": {"type": "object"}, "salt": {"type": "string"}}}},
+    "disclosures": {"type": "array", "items": {"$ref": "#/$defs/disclosure"}}
+  },
+  "allOf": [{"if": {"properties": {"bundleMode": {"const": "FULL"}}}, "then": {"required": ["evidenceItems"], "not": {"required": ["disclosures"]}}}, {"if": {"properties": {"bundleMode": {"const": "SELECTIVE"}}}, "then": {"required": ["disclosures"], "not": {"required": ["evidenceItems"]}}}],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}, "hex32": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"}, "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$"}, "bytes32": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+    "attestation": {"type": "object", "additionalProperties": false, "required": ["organizationCode", "keyId", "role", "purpose", "address", "publicKey", "status", "validFrom", "validUntil", "signedAt", "deadline", "nonce", "assertion", "assertionDigest", "signature"], "properties": {"organizationCode": {"type": "string"}, "keyId": {"type": "string"}, "role": {"type": "string"}, "purpose": {"type": "string"}, "address": {"$ref": "#/$defs/address"}, "publicKey": {"type": "string"}, "status": {"type": "string"}, "validFrom": {"type": "string"}, "validUntil": {"type": ["string", "null"]}, "signedAt": {"type": "integer"}, "deadline": {"type": "integer"}, "nonce": {"$ref": "#/$defs/bytes32"}, "assertion": {"type": "object"}, "assertionDigest": {"$ref": "#/$defs/bytes32"}, "signature": {"type": "string", "pattern": "^0x[0-9a-fA-F]{130}$"}}},
+    "disclosure": {"type": "object", "additionalProperties": false, "required": ["path", "item", "salt", "leafIndex", "treeSize", "auditPath"], "properties": {"path": {"type": "string"}, "item": {"type": "object"}, "salt": {"type": "string"}, "leafIndex": {"type": "integer", "minimum": 0}, "treeSize": {"type": "integer", "minimum": 1}, "auditPath": {"type": "array", "items": {"$ref": "#/$defs/sha256"}}}}
+  }
+}

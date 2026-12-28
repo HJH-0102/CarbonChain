@@ -1,0 +1,1163 @@
+{
+  "protocol": "CarbonChain Evidence Protocol v1 test vectors",
+  "encoding": {
+    "text": "UTF-8",
+    "bytes": "hex where named"
+  },
+  "vectors": {
+    "unicode_nfc": {
+      "input": {
+        "text": "é"
+      },
+      "canonical_json": "{\"text\":\"é\"}"
+    },
+    "decimal": {
+      "input": {
+        "value_type": "decimal",
+        "value": "2200.0"
+      },
+      "normalized": {
+        "value_type": "decimal",
+        "value": "2200"
+      }
+    },
+    "timestamp": {
+      "input": "2026-10-11T11:25:17.420+08:00",
+      "normalized": "2026-10-11T03:25:17.420Z"
+    },
+    "schema": {
+      "input": {
+        "id": "cc-carbon-evidence",
+        "version": "1",
+        "allow_unknown_paths": false,
+        "paths": [
+          {
+            "path": "/activity/electricity/manufacturing",
+            "required": true,
+            "value_type": "decimal",
+            "canonical_unit": "kWh",
+            "nullable": false
+          },
+          {
+            "path": "/results/carbon-intensity",
+            "required": true,
+            "value_type": "decimal",
+            "canonical_unit": "kgCO2e/kWh",
+            "nullable": false
+          }
+        ]
+      },
+      "canonical_json": "{\"allow_unknown_paths\":false,\"id\":\"cc-carbon-evidence\",\"paths\":[{\"canonical_unit\":\"kWh\",\"nullable\":false,\"path\":\"/activity/electricity/manufacturing\",\"required\":true,\"value_type\":\"decimal\"},{\"canonical_unit\":\"kgCO2e/kWh\",\"nullable\":false,\"path\":\"/results/carbon-intensity\",\"required\":true,\"value_type\":\"decimal\"}],\"version\":\"1\"}",
+      "canonical_utf8_hex": "7b22616c6c6f775f756e6b6e6f776e5f7061746873223a66616c73652c226964223a2263632d636172626f6e2d65766964656e6365222c227061746873223a5b7b2263616e6f6e6963616c5f756e6974223a226b5768222c226e756c6c61626c65223a66616c73652c2270617468223a222f61637469766974792f656c6563747269636974792f6d616e75666163747572696e67222c227265717569726564223a747275652c2276616c75655f74797065223a22646563696d616c227d2c7b2263616e6f6e6963616c5f756e6974223a226b67434f32652f6b5768222c226e756c6c61626c65223a66616c73652c2270617468223a222f726573756c74732f636172626f6e2d696e74656e73697479222c227265717569726564223a747275652c2276616c75655f74797065223a22646563696d616c227d5d2c2276657273696f6e223a2231227d",
+      "digest": "sha256:2140e5025c9341ba10de2acd2565b84619e6b28416c4b5f3e98e6ef2481cb713"
+    },
+    "leaves": [
+      {
+        "input": {
+          "protocol": "cc-evidence-leaf",
+          "version": "1",
+          "path": "/activity/electricity/manufacturing",
+          "item": {
+            "value_type": "decimal",
+            "value": "2200.0",
+            "unit": "kWh",
+            "provenance": {
+              "source_type": "manual",
+              "source_id": "MES-001",
+              "producer_organization_id": "ORG-MANUFACTURER",
+              "captured_at": "2026-10-11T11:20:00.420+08:00"
+            }
+          },
+          "salt": "CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws"
+        },
+        "canonical_json": "{\"item\":{\"provenance\":{\"captured_at\":\"2026-10-11T03:20:00.420Z\",\"producer_organization_id\":\"ORG-MANUFACTURER\",\"source_id\":\"MES-001\",\"source_type\":\"manual\"},\"unit\":\"kWh\",\"value\":\"2200\",\"value_type\":\"decimal\"},\"path\":\"/activity/electricity/manufacturing\",\"protocol\":\"cc-evidence-leaf\",\"salt\":\"CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws\",\"version\":\"1\"}",
+        "canonical_utf8_hex": "7b226974656d223a7b2270726f76656e616e6365223a7b2263617074757265645f6174223a22323032362d31302d31315430333a32303a30302e3432305a222c2270726f64756365725f6f7267616e697a6174696f6e5f6964223a224f52472d4d414e554641435455524552222c22736f757263655f6964223a224d45532d303031222c22736f757263655f74797065223a226d616e75616c227d2c22756e6974223a226b5768222c2276616c7565223a2232323030222c2276616c75655f74797065223a22646563696d616c227d2c2270617468223a222f61637469766974792f656c6563747269636974792f6d616e75666163747572696e67222c2270726f746f636f6c223a2263632d65766964656e63652d6c656166222c2273616c74223a224377734c4377734c4377734c4377734c4377734c4377734c4377734c4377734c4377734c4377734c437773222c2276657273696f6e223a2231227d",
+        "leaf_hash": "sha256:687cf97769741e18e3a94e77e18caeba7c6f0164312b4ba6f242d1cf5135ee4a"
+      },
+      {
+        "input": {
+          "protocol": "cc-evidence-leaf",
+          "version": "1",
+          "path": "/results/carbon-intensity",
+          "item": {
+            "value_type": "decimal",
+            "value": "0.42",
+            "unit": "kgCO2e/kWh",
+            "provenance": {
+              "source_type": "manual",
+              "source_id": "MES-001",
+              "producer_organization_id": "ORG-MANUFACTURER",
+              "captured_at": "2026-10-11T11:20:00.420+08:00"
+            }
+          },
+          "salt": "DAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw"
+        },
+        "canonical_json": "{\"item\":{\"provenance\":{\"captured_at\":\"2026-10-11T03:20:00.420Z\",\"producer_organization_id\":\"ORG-MANUFACTURER\",\"source_id\":\"MES-001\",\"source_type\":\"manual\"},\"unit\":\"kgCO2e/kWh\",\"value\":\"0.42\",\"value_type\":\"decimal\"},\"path\":\"/results/carbon-intensity\",\"protocol\":\"cc-evidence-leaf\",\"salt\":\"DAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw\",\"version\":\"1\"}",
+        "canonical_utf8_hex": "7b226974656d223a7b2270726f76656e616e6365223a7b2263617074757265645f6174223a22323032362d31302d31315430333a32303a30302e3432305a222c2270726f64756365725f6f7267616e697a6174696f6e5f6964223a224f52472d4d414e554641435455524552222c22736f757263655f6964223a224d45532d303031222c22736f757263655f74797065223a226d616e75616c227d2c22756e6974223a226b67434f32652f6b5768222c2276616c7565223a22302e3432222c2276616c75655f74797065223a22646563696d616c227d2c2270617468223a222f726573756c74732f636172626f6e2d696e74656e73697479222c2270726f746f636f6c223a2263632d65766964656e63652d6c656166222c2273616c74223a224441774d4441774d4441774d4441774d4441774d4441774d4441774d4441774d4441774d4441774d444177222c2276657273696f6e223a2231227d",
+        "leaf_hash": "sha256:5b77b613641cce7c5c8c4186dec679c2bfc635106fcd5d43af1417d9cb91a71a"
+      }
+    ],
+    "merkle": [
+      {
+        "name": "merkle-1",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          }
+        ],
+        "root": "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": []
+          }
+        ]
+      },
+      {
+        "name": "merkle-2",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          },
+          {
+            "path": "/activity/a/1",
+            "item": {
+              "value_type": "decimal",
+              "value": "1",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"
+          }
+        ],
+        "root": "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": [
+              "sha256:02095911a39bb32833858d42ea4a172219a2a6d11c5eec5d63db004e6923da35"
+            ]
+          },
+          {
+            "index": 1,
+            "audit_path": [
+              "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merkle-3",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          },
+          {
+            "path": "/activity/a/1",
+            "item": {
+              "value_type": "decimal",
+              "value": "1",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"
+          },
+          {
+            "path": "/activity/a/2",
+            "item": {
+              "value_type": "decimal",
+              "value": "2",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM"
+          }
+        ],
+        "root": "sha256:1372834698f6015af9704a45a2fe90acaf11ffc757512deae859473b7609e4ee",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": [
+              "sha256:02095911a39bb32833858d42ea4a172219a2a6d11c5eec5d63db004e6923da35",
+              "sha256:e21443791eb8255b2829c4aff82423c0880ed22c62f8fce3c0e8af4b1a1fbce2"
+            ]
+          },
+          {
+            "index": 1,
+            "audit_path": [
+              "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658",
+              "sha256:e21443791eb8255b2829c4aff82423c0880ed22c62f8fce3c0e8af4b1a1fbce2"
+            ]
+          },
+          {
+            "index": 2,
+            "audit_path": [
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merkle-4",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          },
+          {
+            "path": "/activity/a/1",
+            "item": {
+              "value_type": "decimal",
+              "value": "1",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"
+          },
+          {
+            "path": "/activity/a/2",
+            "item": {
+              "value_type": "decimal",
+              "value": "2",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM"
+          },
+          {
+            "path": "/activity/a/3",
+            "item": {
+              "value_type": "decimal",
+              "value": "3",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+          }
+        ],
+        "root": "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": [
+              "sha256:02095911a39bb32833858d42ea4a172219a2a6d11c5eec5d63db004e6923da35",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199"
+            ]
+          },
+          {
+            "index": 1,
+            "audit_path": [
+              "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199"
+            ]
+          },
+          {
+            "index": 2,
+            "audit_path": [
+              "sha256:36e0a08e75a4223d7d9bcdab30b2fbfc001753919a14a7e12ce82e50dda1994f",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394"
+            ]
+          },
+          {
+            "index": 3,
+            "audit_path": [
+              "sha256:e21443791eb8255b2829c4aff82423c0880ed22c62f8fce3c0e8af4b1a1fbce2",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merkle-5",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          },
+          {
+            "path": "/activity/a/1",
+            "item": {
+              "value_type": "decimal",
+              "value": "1",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"
+          },
+          {
+            "path": "/activity/a/2",
+            "item": {
+              "value_type": "decimal",
+              "value": "2",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM"
+          },
+          {
+            "path": "/activity/a/3",
+            "item": {
+              "value_type": "decimal",
+              "value": "3",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+          },
+          {
+            "path": "/activity/a/4",
+            "item": {
+              "value_type": "decimal",
+              "value": "4",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU"
+          }
+        ],
+        "root": "sha256:135d78aba010926dceea3d2a67bfdfc250ff0fea35db5377d06ebce7b700c2af",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": [
+              "sha256:02095911a39bb32833858d42ea4a172219a2a6d11c5eec5d63db004e6923da35",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:6ec3999468aa74bc1287ba0ec7054519a8ec6d2b16823f0393be6f401e0d42bc"
+            ]
+          },
+          {
+            "index": 1,
+            "audit_path": [
+              "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:6ec3999468aa74bc1287ba0ec7054519a8ec6d2b16823f0393be6f401e0d42bc"
+            ]
+          },
+          {
+            "index": 2,
+            "audit_path": [
+              "sha256:36e0a08e75a4223d7d9bcdab30b2fbfc001753919a14a7e12ce82e50dda1994f",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:6ec3999468aa74bc1287ba0ec7054519a8ec6d2b16823f0393be6f401e0d42bc"
+            ]
+          },
+          {
+            "index": 3,
+            "audit_path": [
+              "sha256:e21443791eb8255b2829c4aff82423c0880ed22c62f8fce3c0e8af4b1a1fbce2",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:6ec3999468aa74bc1287ba0ec7054519a8ec6d2b16823f0393be6f401e0d42bc"
+            ]
+          },
+          {
+            "index": 4,
+            "audit_path": [
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merkle-7",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          },
+          {
+            "path": "/activity/a/1",
+            "item": {
+              "value_type": "decimal",
+              "value": "1",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"
+          },
+          {
+            "path": "/activity/a/2",
+            "item": {
+              "value_type": "decimal",
+              "value": "2",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM"
+          },
+          {
+            "path": "/activity/a/3",
+            "item": {
+              "value_type": "decimal",
+              "value": "3",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+          },
+          {
+            "path": "/activity/a/4",
+            "item": {
+              "value_type": "decimal",
+              "value": "4",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU"
+          },
+          {
+            "path": "/activity/a/5",
+            "item": {
+              "value_type": "decimal",
+              "value": "5",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY"
+          },
+          {
+            "path": "/activity/a/6",
+            "item": {
+              "value_type": "decimal",
+              "value": "6",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+          }
+        ],
+        "root": "sha256:e78211d6f373bd00458dc786185ff3901aca98af948e055fd7d6eec6860471b5",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": [
+              "sha256:02095911a39bb32833858d42ea4a172219a2a6d11c5eec5d63db004e6923da35",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:770f196614652fd27be52b60dd9fe024fa4cc2ff76ba76dc18411c730bbc5f54"
+            ]
+          },
+          {
+            "index": 1,
+            "audit_path": [
+              "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:770f196614652fd27be52b60dd9fe024fa4cc2ff76ba76dc18411c730bbc5f54"
+            ]
+          },
+          {
+            "index": 2,
+            "audit_path": [
+              "sha256:36e0a08e75a4223d7d9bcdab30b2fbfc001753919a14a7e12ce82e50dda1994f",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:770f196614652fd27be52b60dd9fe024fa4cc2ff76ba76dc18411c730bbc5f54"
+            ]
+          },
+          {
+            "index": 3,
+            "audit_path": [
+              "sha256:e21443791eb8255b2829c4aff82423c0880ed22c62f8fce3c0e8af4b1a1fbce2",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:770f196614652fd27be52b60dd9fe024fa4cc2ff76ba76dc18411c730bbc5f54"
+            ]
+          },
+          {
+            "index": 4,
+            "audit_path": [
+              "sha256:be2070afbc7a2edda34d6d3a2c7290f021a579d19b22ffc09b538d909469e23d",
+              "sha256:e79c90aac77af18ba5074e8fba8b9dcbb5d42fa013040fa3be71df0f08e58e8b",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          },
+          {
+            "index": 5,
+            "audit_path": [
+              "sha256:6ec3999468aa74bc1287ba0ec7054519a8ec6d2b16823f0393be6f401e0d42bc",
+              "sha256:e79c90aac77af18ba5074e8fba8b9dcbb5d42fa013040fa3be71df0f08e58e8b",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          },
+          {
+            "index": 6,
+            "audit_path": [
+              "sha256:b18f473cc2908d13138524922b9d3a19bce0b3cb93c06fa6a29e5f496e38e7ec",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merkle-8",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          },
+          {
+            "path": "/activity/a/1",
+            "item": {
+              "value_type": "decimal",
+              "value": "1",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"
+          },
+          {
+            "path": "/activity/a/2",
+            "item": {
+              "value_type": "decimal",
+              "value": "2",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM"
+          },
+          {
+            "path": "/activity/a/3",
+            "item": {
+              "value_type": "decimal",
+              "value": "3",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+          },
+          {
+            "path": "/activity/a/4",
+            "item": {
+              "value_type": "decimal",
+              "value": "4",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU"
+          },
+          {
+            "path": "/activity/a/5",
+            "item": {
+              "value_type": "decimal",
+              "value": "5",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY"
+          },
+          {
+            "path": "/activity/a/6",
+            "item": {
+              "value_type": "decimal",
+              "value": "6",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+          },
+          {
+            "path": "/activity/a/7",
+            "item": {
+              "value_type": "decimal",
+              "value": "7",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
+          }
+        ],
+        "root": "sha256:c3d9f57dc30bb63f69f96c66cb8580c40f7841f7c0b2fb4037f7246a7087605d",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": [
+              "sha256:02095911a39bb32833858d42ea4a172219a2a6d11c5eec5d63db004e6923da35",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718"
+            ]
+          },
+          {
+            "index": 1,
+            "audit_path": [
+              "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718"
+            ]
+          },
+          {
+            "index": 2,
+            "audit_path": [
+              "sha256:36e0a08e75a4223d7d9bcdab30b2fbfc001753919a14a7e12ce82e50dda1994f",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718"
+            ]
+          },
+          {
+            "index": 3,
+            "audit_path": [
+              "sha256:e21443791eb8255b2829c4aff82423c0880ed22c62f8fce3c0e8af4b1a1fbce2",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718"
+            ]
+          },
+          {
+            "index": 4,
+            "audit_path": [
+              "sha256:be2070afbc7a2edda34d6d3a2c7290f021a579d19b22ffc09b538d909469e23d",
+              "sha256:8c996c28f36a3d095f647769a27d80a30750542dbd31e68738917b55cb298e3d",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          },
+          {
+            "index": 5,
+            "audit_path": [
+              "sha256:6ec3999468aa74bc1287ba0ec7054519a8ec6d2b16823f0393be6f401e0d42bc",
+              "sha256:8c996c28f36a3d095f647769a27d80a30750542dbd31e68738917b55cb298e3d",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          },
+          {
+            "index": 6,
+            "audit_path": [
+              "sha256:16a2d5095d21d10e2419ce031ac085a1f642e4fac29bb2571962d9d2f81b53a0",
+              "sha256:b18f473cc2908d13138524922b9d3a19bce0b3cb93c06fa6a29e5f496e38e7ec",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          },
+          {
+            "index": 7,
+            "audit_path": [
+              "sha256:e79c90aac77af18ba5074e8fba8b9dcbb5d42fa013040fa3be71df0f08e58e8b",
+              "sha256:b18f473cc2908d13138524922b9d3a19bce0b3cb93c06fa6a29e5f496e38e7ec",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "merkle-9",
+        "items": [
+          {
+            "path": "/activity/a/0",
+            "item": {
+              "value_type": "decimal",
+              "value": "0",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+          },
+          {
+            "path": "/activity/a/1",
+            "item": {
+              "value_type": "decimal",
+              "value": "1",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI"
+          },
+          {
+            "path": "/activity/a/2",
+            "item": {
+              "value_type": "decimal",
+              "value": "2",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM"
+          },
+          {
+            "path": "/activity/a/3",
+            "item": {
+              "value_type": "decimal",
+              "value": "3",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+          },
+          {
+            "path": "/activity/a/4",
+            "item": {
+              "value_type": "decimal",
+              "value": "4",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU"
+          },
+          {
+            "path": "/activity/a/5",
+            "item": {
+              "value_type": "decimal",
+              "value": "5",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY"
+          },
+          {
+            "path": "/activity/a/6",
+            "item": {
+              "value_type": "decimal",
+              "value": "6",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
+          },
+          {
+            "path": "/activity/a/7",
+            "item": {
+              "value_type": "decimal",
+              "value": "7",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
+          },
+          {
+            "path": "/activity/a/8",
+            "item": {
+              "value_type": "decimal",
+              "value": "8",
+              "unit": "kWh",
+              "provenance": {
+                "source_type": "manual",
+                "source_id": "MES-001",
+                "producer_organization_id": "ORG-MANUFACTURER",
+                "captured_at": "2026-10-11T11:20:00.420+08:00"
+              }
+            },
+            "salt": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk"
+          }
+        ],
+        "root": "sha256:9ca953a0635726aee1c6d29ed7788b923520aeb3b7012c4c121124464f7cbcea",
+        "proofs": [
+          {
+            "index": 0,
+            "audit_path": [
+              "sha256:02095911a39bb32833858d42ea4a172219a2a6d11c5eec5d63db004e6923da35",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 1,
+            "audit_path": [
+              "sha256:c6b1a7b6653bae924a675b7f94eb8218d2b87b8db8fad4cf8d00897023209658",
+              "sha256:59923bd4b1c5a02bca8df9872249c1652f5bde794171fcc2f0c23d6856864199",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 2,
+            "audit_path": [
+              "sha256:36e0a08e75a4223d7d9bcdab30b2fbfc001753919a14a7e12ce82e50dda1994f",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 3,
+            "audit_path": [
+              "sha256:e21443791eb8255b2829c4aff82423c0880ed22c62f8fce3c0e8af4b1a1fbce2",
+              "sha256:74b9d769d50c912c3f783beeedc4365272202da7165b388da282badffdf47394",
+              "sha256:2d43bec4c53e8a137f45f0fa0b8436cac9f6dceece5c22c0ea79d7251ada2718",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 4,
+            "audit_path": [
+              "sha256:be2070afbc7a2edda34d6d3a2c7290f021a579d19b22ffc09b538d909469e23d",
+              "sha256:8c996c28f36a3d095f647769a27d80a30750542dbd31e68738917b55cb298e3d",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 5,
+            "audit_path": [
+              "sha256:6ec3999468aa74bc1287ba0ec7054519a8ec6d2b16823f0393be6f401e0d42bc",
+              "sha256:8c996c28f36a3d095f647769a27d80a30750542dbd31e68738917b55cb298e3d",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 6,
+            "audit_path": [
+              "sha256:16a2d5095d21d10e2419ce031ac085a1f642e4fac29bb2571962d9d2f81b53a0",
+              "sha256:b18f473cc2908d13138524922b9d3a19bce0b3cb93c06fa6a29e5f496e38e7ec",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 7,
+            "audit_path": [
+              "sha256:e79c90aac77af18ba5074e8fba8b9dcbb5d42fa013040fa3be71df0f08e58e8b",
+              "sha256:b18f473cc2908d13138524922b9d3a19bce0b3cb93c06fa6a29e5f496e38e7ec",
+              "sha256:bf02fce34ec1897b59c6d7479f0b4fc749450b8439d2d06df3e4719ca13320e2",
+              "sha256:a0ebd77ba5f066b663b01b2200a0062e9be86c35ac8a08e1be541b6c0a6d15ba"
+            ]
+          },
+          {
+            "index": 8,
+            "audit_path": [
+              "sha256:c3d9f57dc30bb63f69f96c66cb8580c40f7841f7c0b2fb4037f7246a7087605d"
+            ]
+          }
+        ]
+      }
+    ],
+    "manifest": {
+      "input": {
+        "protocol": "cc-evidence-manifest",
+        "version": "1",
+        "package_id": "PKG-VECTOR-0001",
+        "subject": {
+          "type": "battery",
+          "id": "BAT-0001"
+        },
+        "operation": {
+          "id": "OP-CARBON-0001",
+          "type": "carbon.calculation"
+        },
+        "evidence": {
+          "series_id": "SERIES-0001",
+          "version": 1,
+          "previous_manifest_digest": null
+        },
+        "schema": {
+          "id": "cc-carbon-evidence",
+          "version": "1",
+          "digest": "sha256:2140e5025c9341ba10de2acd2565b84619e6b28416c4b5f3e98e6ef2481cb713"
+        },
+        "canonicalization": {
+          "scheme": "cc-evidence-c14n-v1"
+        },
+        "merkle": {
+          "scheme": "cc-merkle-rfc6962-v1",
+          "hash_algorithm": "sha-256",
+          "root": "sha256:a69e0d0c6901896013d642297d27ba96292ca1eb6bda34e8538440588315c8bd",
+          "leaf_count": 2
+        },
+        "prepared_at": "2026-10-11T03:25:17.420Z"
+      },
+      "canonical_json": "{\"canonicalization\":{\"scheme\":\"cc-evidence-c14n-v1\"},\"evidence\":{\"previous_manifest_digest\":null,\"series_id\":\"SERIES-0001\",\"version\":1},\"merkle\":{\"hash_algorithm\":\"sha-256\",\"leaf_count\":2,\"root\":\"sha256:a69e0d0c6901896013d642297d27ba96292ca1eb6bda34e8538440588315c8bd\",\"scheme\":\"cc-merkle-rfc6962-v1\"},\"operation\":{\"id\":\"OP-CARBON-0001\",\"type\":\"carbon.calculation\"},\"package_id\":\"PKG-VECTOR-0001\",\"prepared_at\":\"2026-10-11T03:25:17.420Z\",\"protocol\":\"cc-evidence-manifest\",\"schema\":{\"digest\":\"sha256:2140e5025c9341ba10de2acd2565b84619e6b28416c4b5f3e98e6ef2481cb713\",\"id\":\"cc-carbon-evidence\",\"version\":\"1\"},\"subject\":{\"id\":\"BAT-0001\",\"type\":\"battery\"},\"version\":\"1\"}",
+      "canonical_utf8_hex": "7b2263616e6f6e6963616c697a6174696f6e223a7b22736368656d65223a2263632d65766964656e63652d6331346e2d7631227d2c2265766964656e6365223a7b2270726576696f75735f6d616e69666573745f646967657374223a6e756c6c2c227365726965735f6964223a225345524945532d30303031222c2276657273696f6e223a317d2c226d65726b6c65223a7b22686173685f616c676f726974686d223a227368612d323536222c226c6561665f636f756e74223a322c22726f6f74223a227368613235363a61363965306430633639303138393630313364363432323937643237626139363239326361316562366264613334653835333834343035383833313563386264222c22736368656d65223a2263632d6d65726b6c652d726663363936322d7631227d2c226f7065726174696f6e223a7b226964223a224f502d434152424f4e2d30303031222c2274797065223a22636172626f6e2e63616c63756c6174696f6e227d2c227061636b6167655f6964223a22504b472d564543544f522d30303031222c2270726570617265645f6174223a22323032362d31302d31315430333a32353a31372e3432305a222c2270726f746f636f6c223a2263632d65766964656e63652d6d616e6966657374222c22736368656d61223a7b22646967657374223a227368613235363a32313430653530323563393334316261313064653261636432353635623834363139653662323834313663346235663365393865366566323438316362373133222c226964223a2263632d636172626f6e2d65766964656e6365222c2276657273696f6e223a2231227d2c227375626a656374223a7b226964223a224241542d30303031222c2274797065223a2262617474657279227d2c2276657273696f6e223a2231227d",
+      "digest": "sha256:96a5d93d4ab6c877eb45f0e99660f42e2ae3b6c7750b0625b912b5b91028b565"
+    },
+    "manifest_v2": {
+      "input": {
+        "protocol": "cc-evidence-manifest",
+        "version": "1",
+        "package_id": "PKG-VECTOR-0002",
+        "subject": {
+          "type": "battery",
+          "id": "BAT-0001"
+        },
+        "operation": {
+          "id": "OP-CARBON-0001",
+          "type": "carbon.calculation"
+        },
+        "evidence": {
+          "series_id": "SERIES-0001",
+          "version": 2,
+          "previous_manifest_digest": "sha256:96a5d93d4ab6c877eb45f0e99660f42e2ae3b6c7750b0625b912b5b91028b565"
+        },
+        "schema": {
+          "id": "cc-carbon-evidence",
+          "version": "1",
+          "digest": "sha256:2140e5025c9341ba10de2acd2565b84619e6b28416c4b5f3e98e6ef2481cb713"
+        },
+        "canonicalization": {
+          "scheme": "cc-evidence-c14n-v1"
+        },
+        "merkle": {
+          "scheme": "cc-merkle-rfc6962-v1",
+          "hash_algorithm": "sha-256",
+          "root": "sha256:a69e0d0c6901896013d642297d27ba96292ca1eb6bda34e8538440588315c8bd",
+          "leaf_count": 2
+        },
+        "prepared_at": "2026-10-11T03:25:17.420Z"
+      },
+      "canonical_json": "{\"canonicalization\":{\"scheme\":\"cc-evidence-c14n-v1\"},\"evidence\":{\"previous_manifest_digest\":\"sha256:96a5d93d4ab6c877eb45f0e99660f42e2ae3b6c7750b0625b912b5b91028b565\",\"series_id\":\"SERIES-0001\",\"version\":2},\"merkle\":{\"hash_algorithm\":\"sha-256\",\"leaf_count\":2,\"root\":\"sha256:a69e0d0c6901896013d642297d27ba96292ca1eb6bda34e8538440588315c8bd\",\"scheme\":\"cc-merkle-rfc6962-v1\"},\"operation\":{\"id\":\"OP-CARBON-0001\",\"type\":\"carbon.calculation\"},\"package_id\":\"PKG-VECTOR-0002\",\"prepared_at\":\"2026-10-11T03:25:17.420Z\",\"protocol\":\"cc-evidence-manifest\",\"schema\":{\"digest\":\"sha256:2140e5025c9341ba10de2acd2565b84619e6b28416c4b5f3e98e6ef2481cb713\",\"id\":\"cc-carbon-evidence\",\"version\":\"1\"},\"subject\":{\"id\":\"BAT-0001\",\"type\":\"battery\"},\"version\":\"1\"}",
+      "canonical_utf8_hex": "7b2263616e6f6e6963616c697a6174696f6e223a7b22736368656d65223a2263632d65766964656e63652d6331346e2d7631227d2c2265766964656e6365223a7b2270726576696f75735f6d616e69666573745f646967657374223a227368613235363a39366135643933643461623663383737656234356630653939363630663432653261653362366337373530623036323562393132623562393130323862353635222c227365726965735f6964223a225345524945532d30303031222c2276657273696f6e223a327d2c226d65726b6c65223a7b22686173685f616c676f726974686d223a227368612d323536222c226c6561665f636f756e74223a322c22726f6f74223a227368613235363a61363965306430633639303138393630313364363432323937643237626139363239326361316562366264613334653835333834343035383833313563386264222c22736368656d65223a2263632d6d65726b6c652d726663363936322d7631227d2c226f7065726174696f6e223a7b226964223a224f502d434152424f4e2d30303031222c2274797065223a22636172626f6e2e63616c63756c6174696f6e227d2c227061636b6167655f6964223a22504b472d564543544f522d30303032222c2270726570617265645f6174223a22323032362d31302d31315430333a32353a31372e3432305a222c2270726f746f636f6c223a2263632d65766964656e63652d6d616e6966657374222c22736368656d61223a7b22646967657374223a227368613235363a32313430653530323563393334316261313064653261636432353635623834363139653662323834313663346235663365393865366566323438316362373133222c226964223a2263632d636172626f6e2d65766964656e6365222c2276657273696f6e223a2231227d2c227375626a656374223a7b226964223a224241542d30303031222c2274797065223a2262617474657279227d2c2276657273696f6e223a2231227d",
+      "digest": "sha256:ec3e670215e50eaa58f642fd5f5ddb64e456c3d11355dd271030ca3ce8843fb1"
+    },
+    "tampered_disclosure": {
+      "manifest": {
+        "protocol": "cc-evidence-manifest",
+        "version": "1",
+        "package_id": "PKG-TAMPERED",
+        "subject": {
+          "type": "battery",
+          "id": "BAT-0001"
+        },
+        "operation": {
+          "id": "OP-CARBON-0001",
+          "type": "carbon.calculation"
+        },
+        "evidence": {
+          "series_id": "SERIES-0001",
+          "version": 1,
+          "previous_manifest_digest": null
+        },
+        "schema": {
+          "id": "cc-carbon-evidence",
+          "version": "1",
+          "digest": "sha256:2140e5025c9341ba10de2acd2565b84619e6b28416c4b5f3e98e6ef2481cb713"
+        },
+        "canonicalization": {
+          "scheme": "cc-evidence-c14n-v1"
+        },
+        "merkle": {
+          "scheme": "cc-merkle-rfc6962-v1",
+          "hash_algorithm": "sha-256",
+          "root": "sha256:a69e0d0c6901896013d642297d27ba96292ca1eb6bda34e8538440588315c8bd",
+          "leaf_count": 2
+        },
+        "prepared_at": "2026-10-11T03:25:17.420Z"
+      },
+      "expected_valid": false
+    }
+  }
+}

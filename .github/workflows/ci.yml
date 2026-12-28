@@ -1,0 +1,31 @@
+name: CarbonChain CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_PASSWORD: carbonchain_ci, POSTGRES_USER: carbonchain_ci, POSTGRES_DB: carbonchain_ci}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U carbonchain_ci" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: pip install -r backend/requirements-dev.txt pip-audit
+      - run: pytest tests -q
+      - run: pip-audit -r backend/requirements.txt
+      - run: alembic upgrade head
+        env:
+          CARBONCHAIN_DATABASE_URL: postgresql+psycopg://carbonchain_ci:carbonchain_ci@127.0.0.1:5432/carbonchain_ci
+      - run: npm ci && npm test -- --run && npm run build && npm audit --audit-level=high
+        working-directory: frontend
+      - run: python contracts/compile.py

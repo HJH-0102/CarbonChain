@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://carbonchain.example/schemas/verification-result-v1.schema.json",
+  "title": "VerificationResultV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["resultVersion", "overall", "checks", "failureCodes"],
+  "properties": {
+    "resultVersion": {"const": "1"}, "overall": {"enum": ["VALID", "INVALID", "INDETERMINATE"]},
+    "checks": {"type": "object", "additionalProperties": false, "required": ["bundle", "manifest", "evidenceIntegrity", "attestations", "phase3Policy", "attestationSet", "chainIdentity", "anchor"], "properties": {"bundle": {"$ref": "#/$defs/check"}, "manifest": {"$ref": "#/$defs/check"}, "evidenceIntegrity": {"$ref": "#/$defs/check"}, "attestations": {"$ref": "#/$defs/check"}, "phase3Policy": {"$ref": "#/$defs/check"}, "attestationSet": {"$ref": "#/$defs/check"}, "chainIdentity": {"$ref": "#/$defs/check"}, "anchor": {"$ref": "#/$defs/check"}}},
+    "failureCodes": {"type": "array", "items": {"$ref": "#/$defs/failureCode"}, "uniqueItems": true}
+  },
+  "$defs": {"failureCode": {"enum": ["BUNDLE_MALFORMED", "TRUST_PROFILE_MISSING", "TRUST_PROFILE_MISMATCH", "MANIFEST_DIGEST_MISMATCH", "MERKLE_PROOF_INVALID", "ASSERTION_DIGEST_MISMATCH", "SIGNATURE_INVALID", "SIGNER_KEY_UNKNOWN", "SIGNER_KEY_NOT_VALID_AT_SIGNED_AT", "PURPOSE_ROLE_VIOLATION", "CLOSURE_POLICY_INCOMPLETE", "POLICY_CONTEXT_UNBOUND", "ATTESTATION_SET_MISMATCH", "CHAIN_UNAVAILABLE", "CHAIN_DOMAIN_MISMATCH", "CHAIN_INTEGRITY_FAULT", "ANCHOR_NOT_FOUND", "ANCHOR_MISMATCH"]}, "check": {"type": "object", "additionalProperties": false, "required": ["status", "codes"], "properties": {"status": {"enum": ["PASS", "FAIL", "INDETERMINATE"]}, "codes": {"type": "array", "items": {"$ref": "#/$defs/failureCode"}}}}}
+}

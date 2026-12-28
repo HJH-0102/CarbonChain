@@ -1,0 +1,20 @@
+{
+  "protocol": "CarbonChain:ZKCompliancePolicy:v1",
+  "policyVersion": "1",
+  "predicateId": "CC-ZK-CARBON-INTENSITY-LTE-25-v1",
+  "sourcePath": "/results/carbon-intensity",
+  "operator": "<=",
+  "unit": "kgCO2e/kWh",
+  "scale": 1000000,
+  "thresholdScaled": 25000000,
+  "proofSystem": "groth16",
+  "curve": "bn254",
+  "circuitId": "cc-zk-carbon-intensity-lte-v1",
+  "r1csSha256": "sha256:d4cd0042897b6f758029099b7a06ac78d591d28cbec01fe88774e3f2f6656a4e",
+  "verificationKeySha256": "sha256:7f43ba0bd9ef849cbf9769574c323043eaf2fccc5ebe3c629054a1803267762e",
+  "chainId": 20261012,
+  "verifierContract": "0xc6caf55f0d40d32ea6a4cef083222d945c363d1e",
+  "verifierRuntimeKeccak": "0xca15fd5cd99e1ed6d127a8a4143a2ca5cbd4b2ee5cb7c9a3b648537cca64daf1",
+  "classification": "CarbonChain competition/demo compliance policy",
+  "policyDigest": "sha256:8edb20f5402b51087a20c80e877aba12bd7ee0cb673e0c83f817e903cd5b4a6c"
+}

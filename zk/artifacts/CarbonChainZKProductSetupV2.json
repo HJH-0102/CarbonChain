@@ -1,0 +1,48 @@
+{
+  "setupId": "cc-zk-carbon-intensity-lte-v1-groth16-setup-v2",
+  "circuitId": "cc-zk-carbon-intensity-lte-v1",
+  "predicateId": "CC-ZK-CARBON-INTENSITY-LTE-25-v1",
+  "createdAt": "2026-10-14T20:54:56.491Z",
+  "ceremony": "documented product Groth16 setup ceremony",
+  "operators": 1,
+  "transcriptIdentity": "sha256:f1023a9013881558725b9adb5bf98a1cf3c602f3b935c104896684a0b5a41516",
+  "toolchain": {
+    "node": "v22.23.2",
+    "circom": "2.2.3",
+    "circom2": "0.2.23",
+    "snarkjs": "0.7.6",
+    "circomlib": "2.0.5",
+    "solc": "0.8.37+commit.f401782d.Emscripten.clang"
+  },
+  "constraintCount": 1356,
+  "r1csSha256": "d4cd0042897b6f758029099b7a06ac78d591d28cbec01fe88774e3f2f6656a4e",
+  "wasmSha256": "d64547affc5fa4cdaa3c467a7d4dcef9a1278e87b607dfa8b57b1d33743319ce",
+  "ptauSha256": "f39f4264d6d48ca45d9868dbe18bceed4233e7c7a242de55a19809e58bd5c24b",
+  "ptauProvenance": {
+    "source": "new local product ceremony; one operator; OS CSPRNG contribution",
+    "power": 11,
+    "verification": "PASS",
+    "reusedLegacyPtau": false
+  },
+  "provingKeySha256": "f1023a9013881558725b9adb5bf98a1cf3c602f3b935c104896684a0b5a41516",
+  "verificationKeySha256": "cf45daab83eb777d22e06f9a4b4642e29f818b0d3c1404539f0c99f37f431045",
+  "verifierSourceSha256": "975b626058439e5da016d2cff26eba05a015337521d00d4c2a085b8f55a25300",
+  "verifierRuntimeKeccak": "0x711c5e871efb2975b56fb9b5543c439a0dca8601f882dd23c3604e2d46e40df9",
+  "publicSignals": [
+    "commitment",
+    "manifestHi128",
+    "manifestLo128",
+    "thresholdScaled"
+  ],
+  "privateSignals": [
+    "valueScaled",
+    "saltField"
+  ],
+  "thresholdScaled": 25000000,
+  "scale": 1000000,
+  "sourcePath": "/results/carbon-intensity",
+  "proofSystem": "Groth16",
+  "curve": "BN254",
+  "zkeyVerify": "PASS",
+  "vkExport": "PASS"
+}

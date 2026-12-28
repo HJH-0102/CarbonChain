@@ -1,0 +1,16 @@
+{
+  "id":"cc-lifecycle-evidence","version":"2","allow_unknown_paths":true,
+  "paths":[
+    {"path":"/profile/id","required":true,"value_type":"string","nullable":false},
+    {"path":"/profile/version","required":true,"value_type":"string","nullable":false},
+    {"path":"/profile/digest","required":true,"value_type":"string","nullable":false},
+    {"path":"/subject/battery_id","required":true,"value_type":"string","nullable":false},
+    {"path":"/lifecycle/stage","required":true,"value_type":"string","nullable":false},
+    {"path":"/lifecycle/previous-state","required":true,"value_type":"string","nullable":false},
+    {"path":"/lifecycle/next-state","required":true,"value_type":"string","nullable":false},
+    {"path":"/lifecycle/occurred-at","required":true,"value_type":"string","nullable":false},
+    {"path":"/responsibility/organization-id","required":true,"value_type":"string","nullable":false}
+    ,{"path":"/responsibility/from-organization-id","required":false,"value_type":"string","nullable":false}
+    ,{"path":"/responsibility/to-organization-id","required":false,"value_type":"string","nullable":false}
+  ]
+}

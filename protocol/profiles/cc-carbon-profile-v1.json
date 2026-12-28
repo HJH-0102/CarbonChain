@@ -1,0 +1,22 @@
+{
+  "profile_id": "cc-carbon-profile",
+  "profile_version": "1",
+  "schema_id": "cc-carbon-evidence",
+  "schema_version": "2",
+  "domain": "carbon",
+  "required_paths": [
+    "/profile/id", "/profile/version", "/profile/digest", "/subject/battery_id",
+    "/calculation/methodology_id", "/calculation/methodology_version", "/calculation/basis",
+    "/calculation/boundary", "/calculation/factor_catalog_version", "/calculation/software_version", "/calculation/rule-set-digest",
+    "/results/C1", "/results/C2", "/results/C3", "/results/C4", "/results/C5", "/results/C6", "/results/C7",
+    "/results/cradle-to-gate", "/results/cradle-to-grave", "/results/carbon-intensity",
+    "/conformity/status", "/conformity/rule-version"
+  ],
+  "dynamic_collections": {
+    "materials": {"namespace":"/activity/materials", "identifier":"material_id", "required_fields":["mass","factor/id"], "fields":{"mass":{"value_type":"decimal","unit":"kg"},"factor/id":{"value_type":"string"}}},
+    "transport": {"namespace":"/activity/transport", "identifier":"leg_id", "required_fields":["distance","mode","sequence"], "fields":{"distance":{"value_type":"decimal","unit":"km"},"mode":{"value_type":"string"},"sequence":{"value_type":"integer"}}},
+    "factors": {"namespace":"/factors", "identifier":"factor_id", "required_fields":["value","unit","version"], "fields":{"value":{"value_type":"decimal"},"unit":{"value_type":"string"},"version":{"value_type":"string"}}}
+  },
+  "fixed_groups": ["methodology", "activity", "factor_snapshot", "c1_c7_results", "conformity", "attachments"]
+  ,"allowed_dynamic_prefixes":["/activity/materials","/activity/transport","/factors","/attachments"]
+}

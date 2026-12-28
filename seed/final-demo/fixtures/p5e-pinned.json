@@ -1,0 +1,18 @@
+{
+  "datasetSpecVersion": "CarbonChain-Final-Dataset-v1",
+  "batteryId": "GREEN-BATTERY-P5E-20261014",
+  "classification": "PINNED_ACCEPTED_FIXTURE",
+  "existingAcceptedEvidence": true,
+  "existingAcceptedZK": true,
+  "semantic": {
+    "chemistry": "NMC811",
+    "carbonIntensityKgCO2ePerKwh": "21.697882",
+    "cradleToGateKgCO2e": "1139.1388",
+    "semanticSource": "accepted P5-E public verification fixture",
+    "reproducibility": "fixed semantic reference; cryptographic graph is immutable"
+  },
+  "acceptedPublicReferences": {
+    "packageId": "27e4d673-457c-432c-93b8-da74ca90c55e",
+    "policyId": "CC-ZK-CARBON-INTENSITY-LTE-25-v1"
+  }
+}
