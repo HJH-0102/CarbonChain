@@ -24,7 +24,9 @@ jobs:
       - run: alembic upgrade head
         env:
           CARBONCHAIN_DATABASE_URL: postgresql+psycopg://carbonchain_ci:carbonchain_ci@127.0.0.1:5432/carbonchain_ci
-      - run: pytest tests -q
+      - name: Run backend tests
+        # The Besu provisioning tests set real POSIX ownership on temporary files.
+        run: sudo "$(command -v python)" -m pytest tests -q
       - run: pip-audit -r backend/requirements.txt
         continue-on-error: true
       - run: npm ci && npm test -- --run && npm run build
