@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 SOLC_VERSION = "0.8.30"
@@ -57,9 +58,15 @@ def compile_contract() -> dict:
     if not npx:
         raise RuntimeError("npx is required")
     command = [npx, "--prefix", str(ROOT), "solcjs", "--standard-json"]
-    result = subprocess.run(command, input=json.dumps(compiler_input), text=True,
-                            encoding="utf-8", capture_output=True, check=True)
-    output = json.loads(result.stdout[result.stdout.index("{"):])
+    with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as compiler_input_file, \
+            tempfile.TemporaryFile(mode="w+", encoding="utf-8") as compiler_output_file:
+        compiler_input_file.write(json.dumps(compiler_input))
+        compiler_input_file.seek(0)
+        subprocess.run(command, stdin=compiler_input_file, stdout=compiler_output_file,
+                       text=True, encoding="utf-8", capture_output=False, check=True)
+        compiler_output_file.seek(0)
+        compiler_output = compiler_output_file.read()
+    output = json.loads(compiler_output[compiler_output.index("{"):])
     errors = [item for item in output.get("errors", []) if item.get("severity") == "error"]
     if errors:
         raise RuntimeError(json.dumps(errors, ensure_ascii=False, indent=2))

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, reactive, ref, watch } from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   Activity,
@@ -9,7 +9,6 @@ import {
   ClipboardCheck,
   Database,
   ExternalLink,
-  Map,
   RefreshCw,
   RotateCcw,
   Search,
@@ -17,7 +16,6 @@ import {
   X,
 } from "lucide-vue-next";
 import AppShell from "../components/AppShell.vue";
-const EarthChinaMap = defineAsyncComponent(() => import("../components/map/EarthChinaMap.vue"));
 import PaginationBar from "../components/PaginationBar.vue";
 import StatusBadge from "../components/StatusBadge.vue";
 import BatteryTrustPanel from '../components/BatteryTrustPanel.vue';
@@ -214,7 +212,6 @@ const router = useRouter();
 const session = useSessionStore();
 const views = [
   "dashboard",
-  "map",
   "blockchain",
   "enterprises",
   "enterprise-management",
@@ -270,9 +267,6 @@ const dashboard = reactive<Dashboard>({
   battery_type_distribution: {},
   supply_chain_role_distribution: {},
   regional_distribution: {},
-});
-const mapRegionCounts = computed(() => {
-  return dashboard.regional_distribution;
 });
 const enterprises = ref<PendingEnterprise[]>([]);
 const managedEnterprises = ref<ManagedEnterprise[]>([]);
@@ -620,7 +614,6 @@ async function setRegulatorAccountStatus(account: RegulatorAccount, active: bool
 async function refresh() {
   error.value = "";
   if (tab.value === "dashboard") { void loadBlockchain(); await loadDashboard(); }
-  if (tab.value === "map") await loadDashboard('map');
   if (tab.value === "blockchain") await loadBlockchain();
   if (tab.value === "enterprises") await loadEnterprises();
   if (tab.value === "enterprise-management") await loadManagedEnterprises();
@@ -669,9 +662,6 @@ onMounted(() => {
         <p>集中处理企业准入、证书签发与合规核查事项。</p>
       </div>
       <div class="page-actions">
-        <button class="button primary" @click="router.push('/regulator-map')">
-          <Map aria-hidden="true" />打开全屏地图
-        </button>
         <button class="button" :disabled="busy" @click="refresh">
           <RefreshCw :class="{ spinning: busy }" aria-hidden="true" />刷新数据
         </button>
@@ -685,14 +675,6 @@ onMounted(() => {
         @click="tab = 'dashboard'"
       >
         监管总览</button
-      ><button
-        role="tab"
-        :aria-selected="tab === 'map'"
-        :class="{ active: tab === 'map' }"
-        @click="router.push('/regulator-map')"
-      >
-        产业链地图
-      </button
       ><button
         role="tab"
         :aria-selected="tab === 'blockchain'"
@@ -862,34 +844,6 @@ onMounted(() => {
           </div>
         </section></div
     ></template>
-    <section v-if="tab === 'map'" class="regulator-map-layout">
-      <section class="panel regulator-map-panel">
-        <div class="panel-header">
-          <div>
-            <h3>全国供应链主体地图</h3>
-            <span class="muted">真实中国 GeoJSON · 地区归属来自已审核企业注册信息</span>
-          </div>
-          <StatusBadge value="verified" />
-        </div>
-        <div class="regulator-map-host">
-          <EarthChinaMap :active-regions="mapRegionCounts" />
-        </div>
-      </section>
-      <section class="panel regulator-region-panel">
-        <div class="panel-header">
-          <h3>地区主体分布</h3>
-          <span class="muted">{{ Object.keys(dashboard.regional_distribution).length }} 个地区</span>
-        </div>
-        <div class="region-list">
-          <div v-for="(count, region) in dashboard.regional_distribution" :key="region" class="region-list-item">
-            <span>{{ region }}</span><strong>{{ count }}</strong>
-          </div>
-          <div v-if="!Object.keys(dashboard.regional_distribution).length" class="empty-state">
-            <div><Database /><strong>暂无地区数据</strong><span>企业审核通过后将显示在地图中。</span></div>
-          </div>
-        </div>
-      </section>
-    </section>
     <template v-if="tab === 'blockchain'"
       ><div class="stats-grid">
         <div class="stat-card">

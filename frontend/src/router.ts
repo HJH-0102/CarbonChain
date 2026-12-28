@@ -26,7 +26,6 @@ export const router = createRouter({
     { path: "/verify/:code?", component: PublicView, meta: { public: true } },
     { path: "/enterprise", component: EnterpriseView, meta: { role: "enterprise" } },
     { path: "/regulator", component: RegulatorView, meta: { role: "regulator" } },
-    { path: "/regulator-map", component: () => import("./views/RegulatorMapView.vue"), meta: { role: "regulator" } },
     { path: "/:pathMatch(.*)*", redirect: "/login" }
   ]
 });

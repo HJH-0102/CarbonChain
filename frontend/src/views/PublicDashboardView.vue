@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import { ArrowLeft, EyeOff, MapPinned, RefreshCw, ShieldCheck } from "lucide-vue-next";
+import { ArrowLeft, EyeOff, RefreshCw, ShieldCheck } from "lucide-vue-next";
 import { RouterLink } from "vue-router";
 import * as echarts from "echarts";
 import { api, ApiError } from "../api";
-import chinaMap from "../assets/maps/china.json";
 
 interface DashboardData {
   province_coverage_rate: number;
@@ -16,7 +15,6 @@ interface DashboardData {
 
 const dashboard = reactive<DashboardData>({ province_coverage_rate: 0, top_province_share: 0, lifecycle_record_density: 0, regional_distribution: {}, generated_at: "" });
 const provinceChart = ref<HTMLElement | null>(null);
-const mapChart = ref<HTMLElement | null>(null);
 const error = ref("");
 const loading = ref(false);
 let charts: echarts.ECharts[] = [];
@@ -25,7 +23,7 @@ const provinceEntries = computed(() => Object.entries(dashboard.regional_distrib
 function renderCharts() {
   charts.forEach(chart => chart.dispose());
   charts = [];
-  if (!provinceChart.value || !mapChart.value) return;
+  if (!provinceChart.value) return;
   const text = "#d5e8ff";
   const muted = "#9db7d2";
   const line = "rgba(77, 143, 202, .22)";
@@ -38,14 +36,7 @@ function renderCharts() {
     yAxis: { type: "category", data: entries.map(([name]) => name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: text } },
     series: [{ type: "bar", data: entries.map(([, value]) => value), barMaxWidth: 16, itemStyle: { color: "#1677ff", borderRadius: [0, 3, 3, 0] } }],
   });
-  echarts.registerMap("carbonchain-public-china", chinaMap as never);
-  const map = echarts.init(mapChart.value);
-  map.setOption({
-    tooltip: { trigger: "item", formatter: ({ name, value }: { name: string; value?: number }) => `${name}<br/>公开区域占比：${value || 0}%` },
-    visualMap: { min: 0, max: Math.max(1, ...Object.values(dashboard.regional_distribution)), left: 20, bottom: 18, text: ["占比较高", "占比较低"], textStyle: { color: muted }, calculable: false, inRange: { color: ["#12375e", "#1677ff"] } },
-    series: [{ type: "map", map: "carbonchain-public-china", roam: false, label: { show: false }, itemStyle: { areaColor: "#0b2744", borderColor: "#4e83b4", borderWidth: 0.7 }, emphasis: { label: { show: true, color: "#f3f8ff" }, itemStyle: { areaColor: "#38bdf8" } }, data: Object.entries(dashboard.regional_distribution).map(([name, value]) => ({ name, value })) }],
-  });
-  charts = [province, map];
+  charts = [province];
 }
 function resizeCharts() { charts.forEach(chart => chart.resize()); }
 async function loadDashboard() {
@@ -90,7 +81,7 @@ onBeforeUnmount(() => { window.removeEventListener("resize", resizeCharts); char
         <section class="insight-block insight-policy-block"><div class="insight-block-heading"><h2>披露边界</h2><EyeOff aria-hidden="true" /></div><ul><li>仅展示省级汇总比例</li><li>不展示企业身份与位置</li><li>不展示电池、评级与链路明细</li></ul></section>
       </aside>
 
-      <section class="insight-map-panel insight-map-panel--public" aria-label="省级公开分布地图"><div ref="mapChart" class="insight-public-map" /><div class="insight-map-caption"><MapPinned aria-hidden="true" /><span>颜色表示公开区域占比，不包含企业或市区定位。</span></div></section>
+      <section class="insight-map-panel insight-map-panel--public insight-public-summary" aria-label="省级公开分布说明"><ShieldCheck aria-hidden="true" /><h2>公开信息范围</h2><p>此处汇总已公开的省级区域数据。企业身份、精确位置与供应链明细仍按权限控制。</p><RouterLink to="/public">核验碳护照</RouterLink></section>
 
       <aside class="insight-rail insight-rail--right" aria-label="省级公开范围">
         <div class="insight-list-heading"><div><h2>省级公开范围</h2><p>按占比排序</p></div><ShieldCheck aria-hidden="true" /></div>

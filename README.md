@@ -9,7 +9,7 @@ CarbonChain 是面向动力电池供应链的碳足迹核算与追溯平台。�
 - **证据与证书**支持证据包、选择性披露、证书审核、签发和公开核验。
 - **链上存证与零知识证明**使用 Besu QBFT 记录证据锚点，并支持碳强度阈值证明。
 
-公开源码版内置地球视图和基于 Natural Earth 的 31 个省级区域。市、区县地图可由部署方使用有权分发的 GeoJSON 在构建时补充。三维地图基于宋夏天Dazzle的 [Three Scope Map](https://github.com/songsummer920-dazzle/three-scope-map-skill/tree/v2.0.0) 修改。作者全平台 ID 为宋夏天Dazzle，公众号为送你整个夏天。
+公开源码版提供碳足迹核算、证据与证书流程、监管管理、链上存证和零知识证明能力。地区数据以列表和统计图表展示。
 
 ## 源码与运行
 
@@ -17,14 +17,16 @@ CarbonChain 是面向动力电池供应链的碳足迹核算与追溯平台。�
 | --- | --- |
 | `frontend/` | Vue 3、TypeScript、Vite 前端 |
 | `backend/`、`migrations/` | FastAPI 服务、核算模块和 PostgreSQL 迁移 |
-| `contracts/`、`zk/` | Solidity 合约与零知识证明源码及公开制品 |
+| `contracts/`、`zk/` | Solidity 合约、电路源码、合约部署与证明运行所需的公开制品 |
 | `protocol/`、`schemas/` | 证据和验证相关格式 |
 | `deployment/`、`compose.yaml` | 容器编排、初始化与部署脚本 |
-| `tests/` | 后端测试 |
+| `tests/`、`frontend/src/` | 后端和前端测试 |
 
 完整系统使用 Linux、Docker Compose v2、Python 3.13 和 Node.js 22。部署按顺序构建前端、生成本地运行配置、迁移数据库、部署链上合约并初始化监管账号。详见[从源码部署](docs/deployment.md)。
 
-在已安装 Python 3.12 或 3.13 与 Node.js 22 的开发环境中，可分别运行后端和前端测试。
+本仓库归档 CarbonChain 的公开源码和部署流程。全新部署会初始化空业务库，并生成独立的运行配置。前端构建目录、依赖缓存、业务数据库、证书归档和生产密钥均在仓库外管理。
+
+开发环境可使用 Python 3.12 或 3.13、Node.js 22 和 PostgreSQL。运行后端测试前，将 `CARBONCHAIN_DATABASE_URL` 指向专用的空测试库。CI 会分别验证空库迁移和后端测试。
 
 ```sh
 python -m venv .venv

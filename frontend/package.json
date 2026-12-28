@@ -13,17 +13,14 @@
   "dependencies": {
     "@zxing/browser": "^0.1.5",
     "echarts": "^6.0.0",
-    "gsap": "^3.15.0",
     "lucide-vue-next": "^0.468.0",
     "pinia": "^3.0.4",
-    "three": "^0.185.1",
-    "viem": "2.38.5",
+    "viem": "2.58.15",
     "vue": "^3.5.28",
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@types/three": "^0.185.4",
     "@vitejs/plugin-vue": "^6.0.4",
     "@vue/test-utils": "^2.4.6",
     "canonicalize": "^5.1.0",
